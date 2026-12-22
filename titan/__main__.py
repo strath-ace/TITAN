@@ -39,7 +39,7 @@ def loop(options = [], titan = []):
     :param options: Simulation configuration and runtime options.
     :type options: Options
     :param titan: Simulation state containing assemblies and iteration data.
-    :type titan: Assembly_list
+    :type titan: AssemblyList
     """
 
     #For collision testing purposes
@@ -151,6 +151,7 @@ def loop(options = [], titan = []):
 
 def main(filename = "", postprocess = "", filter_name = None, emissions = ""):
     """TITAN main function
+
     :param filename: Name of the configuration file, defaults to ""
     :type filename: str
     :param postprocess: Postprocess method. If specified, TITAN will only perform the postprocess of the already obtained solution in the specified output folder. The config file still needs to be specified. Defaults to ""
@@ -159,8 +160,8 @@ def main(filename = "", postprocess = "", filter_name = None, emissions = ""):
     :type filter_name: str, optional
     :param emissions: Option to run emmisions postprocessing, defaults to ""
     :type emissions: str, optional
-:return: options, titan
-:rtype: Options, Assembly_list
+    :return: options, titan
+    :rtype: Options, AssemblyList
 """
 
     configParser = configparser.RawConfigParser()   

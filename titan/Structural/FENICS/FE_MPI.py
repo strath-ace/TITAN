@@ -126,7 +126,7 @@ lmbda = E*nu/((1.0 + nu)*(1.0 - 2.0*nu))
 
 # Stress computation
 def sigma(v):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param v: Value for v.
 :type v: Any
 :return: Return value.

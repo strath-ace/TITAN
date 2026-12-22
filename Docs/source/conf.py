@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT))
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
 extensions = ["sphinx.ext.autodoc"]
-#extensions.append("sphinx_breeze_theme")
+extensions.append("sphinx_breeze_theme")
 templates_path = ['_templates']
 exclude_patterns = []
 
@@ -35,8 +35,8 @@ html_theme = 'breeze'
 html_static_path = ['_static']
 html_css_files = ["custom.css"]
 html_theme_options = {
-    "dark_logo": "titan_icon_dark.png",
-    "light_logo": "titan_icon_light.png",
+   "dark_logo": "titan_icon_dark.png",
+   "light_logo": "titan_icon_light.png",
 
 }
 

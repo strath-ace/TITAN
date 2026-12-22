@@ -13,5 +13,7 @@ These docs are still a work in progress, we hope you find them useful.
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
-   
+
+   quickstart
+   installation
    titan

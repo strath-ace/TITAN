@@ -2,7 +2,7 @@
 from scipy.spatial import ConvexHull
 import numpy as np
 import trimesh, manifold3d
-import glob, subprocess, pathlib
+import glob, subprocess, pathlib, os
 import pandas as pd
 
 def bb_check(bb_candidate, bb_to_query, use_any=True):
@@ -167,7 +167,7 @@ def build_voro_prisms(voronoi, bb = None, extrude=1e-2, use_trimesh=True):
                 vert_normals = [v_normals[tri[0]],v_normals[tri[1]],v_normals[tri[2]]]
                 if extrude>0:
                 # For each tri we symmetrically extrude it to make a triangular prism
-                    prism_verts, prism_faces = extrude_prism_from_verts(verts, extrude, normals[i_tri], vert_normals, debug_trimesh=True)
+                    prism_verts, prism_faces = extrude_prism_from_verts(verts, extrude, normals[i_tri], vert_normals, write_debug_mesh=True)
                     prism = manifold3d.Manifold(manifold3d.Mesh(vert_properties=prism_verts, 
                                                             tri_verts=prism_faces))#trimesh.Trimesh(vertices=prism_verts, faces=prism_faces)
                 else:
@@ -184,17 +184,18 @@ def build_voro_prisms(voronoi, bb = None, extrude=1e-2, use_trimesh=True):
     return prisms
 
 def orthogonal_planes(bounding_box, rng, n=50, extrude=1e-2):
-    """Documentation for the function.
-:param bounding_box: Value for bounding box.
-:type bounding_box: Any
-:param rng: Value for rng.
-:type rng: Any
-:param n: Integer value for n.
-:type n: int
-:param extrude: Value for extrude.
-:type extrude: Any
-:return: Return value.
-:rtype: Any"""
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
+
+    :param bounding_box: Value for bounding box.
+    :type bounding_box: Any
+    :param rng: Value for rng.
+    :type rng: Any
+    :param n: Integer value for n.
+    :type n: int
+    :param extrude: Value for extrude.
+    :type extrude: Any
+    :return: Return value.
+    :rtype: Any"""
     prisms = []
     normals = np.eye(3)
     normals[1] *= -1
@@ -220,7 +221,7 @@ def orthogonal_planes(bounding_box, rng, n=50, extrude=1e-2):
                                                             extrude, 
                                                             normal=normals[axis],
                                                             vert_normals=[normals[axis] for _ in range(3)], 
-                                                            debug_trimesh=True)
+                                                            write_debug_mesh=True)
         prisms.append(manifold3d.Manifold(manifold3d.Mesh(vert_properties=prism_verts, 
                                                             tri_verts=prism_faces)))
         
@@ -232,24 +233,26 @@ def orthogonal_planes(bounding_box, rng, n=50, extrude=1e-2):
                                                             tri_verts=prism_faces)))
     return prisms
 
-def extrude_prism_from_verts(verts, base_extrude_height, normal, vert_normals = None, bias = 0.5, scale=1.0, debug_trimesh=False):
-    """Documentation for the function.
-:param verts: Value for verts.
-:type verts: Any
-:param base_extrude_height: Value for base extrude height.
-:type base_extrude_height: Any
-:param normal: Value for normal.
-:type normal: Any
-:param vert_normals: Value for vert normals.
-:type vert_normals: Any
-:param bias: Value for bias.
-:type bias: Any
-:param scale: Value for scale.
-:type scale: Any
-:param debug_trimesh: Value for debug trimesh.
-:type debug_trimesh: Any
-:return: Return value.
-:rtype: Any"""
+def extrude_prism_from_verts(verts : np.ndarray, base_extrude_height : float, normal : np.ndarray, vert_normals = None, 
+                            bias : float = 0.5, scale : float = 1.0, write_debug_mesh : bool = False):
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
+
+    :param verts: 3 rows of 3-column vertex coordinates
+    :type verts: np.ndarray
+    :param base_extrude_height: Final height of prism.
+    :type base_extrude_height: float
+    :param normal: Surface normal, for winding verification
+    :type normal: np.ndarray
+    :param vert_normals: 3 rows of 3-column vertex normals, for winding verification.
+    :type vert_normals: np.ndarray
+    :param bias: Direction to extrude, 1.0 -> with normal, 0.0 -> against normal, 0.5 -> symmetric.
+    :type bias: float
+    :param scale: Final scaling with respect to coordinate frame 
+    :type scale: float
+    :param write_debug_mesh: Flag to export prism as an stl.
+    :type write_debug_mesh: bool
+    :return: Vertex coordinates and connectivity list to create mesh
+    :rtype: tuple"""
     ## Make sure our normals are well-aligned
     aligned_0 = np.dot(normal, vert_normals[0])
     aligned_1 = np.dot(normal, vert_normals[1])
@@ -294,35 +297,39 @@ def extrude_prism_from_verts(verts, base_extrude_height, normal, vert_normals = 
         v = r_v + centroid
         #assert np.isclose(np.linalg.norm(v[0,:]-v[3,:]),base_extrude_height)
     
-    if debug_trimesh:
+    if write_debug_mesh:
         mesh = trimesh.Trimesh(vertices=v, faces=faces)
         mesh.export('debug.stl')
     return v, faces
 
-def mesh_check(folder, density, target_volume=None, threshold=10.0, delete_bad=False, quiet=True):
-    """Documentation for the function.
-:param folder: Value for folder.
-:type folder: Any
-:param density: Numeric value for density.
-:type density: float
-:param target_volume: Value for target volume.
-:type target_volume: Any
-:param threshold: Value for threshold.
-:type threshold: Any
-:param delete_bad: Value for delete bad.
-:type delete_bad: Any
-:param quiet: Flag for quiet.
-:type quiet: bool
-:return: Return value.
-:rtype: Any"""
+def mesh_check(folder, density=1000.0, target_volume=None, threshold=10.0, delete_bad=False, quiet=True):
+    """This function calls the blender script stl_verify_blender.py to attempt to determine if each stl in 
+    a directory is a valid manifold mesh. It can also compare the sum volume of all stls in a directory to a
+    user-specified value.
+
+    :param folder: Path to folder containing sts to checks.
+    :type folder: strl
+    :param density: Material density for mass estimate.
+    :type density: float
+    :param target_volume: Target total volume to compare the threshold to, leave as none to disable.
+    :type target_volume: float
+    :param threshold: Percentage error volume threshold.
+    :type threshold: float
+    :param delete_bad: Flag to remove stls that do not pass the check, defaults to false
+    :type delete_bad: bool
+    :param quiet: Flag to suppress debug printouts, defaults to true
+    :type quiet: bool
+    :return: Flag if all .stls passed the mesh check.
+    :rtype: bool"""
+
     all_valid = True
-    explosions_dir = pathlib.Path(__file__).parent.resolve()
+    explosion_dir = os.path.expandvars('$TITAN_PATH/titan/Explosion')
     for frag in glob.glob("{}/*.stl".format(folder)):
         if quiet:
             proc = subprocess.run(['blender',
                                    '-b',
                                    '-P',
-                                   '{}/stl_verify_blender.py'.format(explosions_dir),
+                                   '{}/stl_verify_blender.py'.format(explosion_dir),
                                    '--',
                                     '--file={}'.format(frag),
                                     '-d={}'.format(density),
@@ -333,7 +340,7 @@ def mesh_check(folder, density, target_volume=None, threshold=10.0, delete_bad=F
             proc = subprocess.run(['blender',
                                    '-b',
                                    '-P',
-                                   '{}/stl_verify_blender.py'.format(explosions_dir),
+                                   '{}/stl_verify_blender.py'.format(explosion_dir),
                                    '--',
                                    '--file={}'.format(frag),
                                    '-d={}'.format(density),
@@ -342,7 +349,7 @@ def mesh_check(folder, density, target_volume=None, threshold=10.0, delete_bad=F
                                    '-o'])
             
         if proc.returncode==1:
-            if not delete_bad: pass#return False
+            if not delete_bad: return False
             else: pathlib.Path(frag).unlink()
 
     if target_volume is not None and threshold>0:

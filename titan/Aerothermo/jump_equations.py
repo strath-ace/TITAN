@@ -120,9 +120,10 @@ def shock_angle(M:float, theta_array:np.ndarray, gamma: float) -> np.ndarray:
     :return: Array of shock wave angles in radians.
     :rtype: np.ndarray"""
 
-    # Define the equation for the shock wave angle beta
+    # 
     def equation(beta : np.ndarray, theta: np.ndarray) -> np.ndarray:
-        """Documentation for the function.
+        """Define the equation for the shock wave angle beta.
+        
         :param beta: Array of shock wave angles in radians.
         :type beta: np.ndarray
         :param theta: Array of facet incidence angles in radians.

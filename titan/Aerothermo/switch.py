@@ -344,7 +344,7 @@ def compute_billig(M,theta, center, sphere_radius, index_assembly, assembly, lis
 
 
 def compute_blast_wave_limit(radius, freestream, options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param radius: Numeric value for radius.
 :type radius: float
 :param freestream: Value for freestream.

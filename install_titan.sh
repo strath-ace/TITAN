@@ -47,6 +47,12 @@ echo "
 CFLAGS="-Wno-return-mismatch -Wno-implicit-function-declaration" pip install --config-settings editable_mode=compat -e amgio/su2gmf/
 ln -s ./amgio/su2gmf/su2_to_gmf.py ./su2_to_gmf.py
 ln -s ./amgio/su2gmf/gmf_to_su2.py ./gmf_to_su2.py
+
+# This symlink pattern is for backwards compatibility
+ln -s "$(realpath ./su2_to_gmf.py)" ../titan/Geometry/su2_to_gmf.py
+ln -s "$(realpath ./gmf_to_su2.py)" ../titan/Geometry/gmf_to_su2.py
+ln -s "$(realpath ./su2tomsh-amg.py)" ../titan/Geometry/su2tomsh_amg.py
+
 echo "
 [INSTALL] Intalling mutation++...
 "

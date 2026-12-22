@@ -35,7 +35,7 @@ from copy import copy, deepcopy
 ## NB: All current methods are explicit
 
 def propagate(titan, options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
     :param titan: TITAN simulation object.
     :type titan: object
     :param options: Options or configuration object.
@@ -130,7 +130,7 @@ def propagate(titan, options):
     
 
 def state_equation(titan,options,time,state_vectors):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
     :param titan: TITAN simulation object.
     :type titan: object
     :param options: Options or configuration object.
@@ -225,7 +225,7 @@ def state_equation(titan,options,time,state_vectors):
     return d_dt_state_vectors, aero_states
 
 def update_dynamic_attributes(assembly,state_vector,options, force=False, return_output_array=False):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object
 :param state_vector: Value for state vector.
@@ -344,7 +344,7 @@ def update_dynamic_attributes(assembly,state_vector,options, force=False, return
     return assembly
 
 def construct_state_vector(assembly, augmented = False):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object
 :param augmented: Value for augmented.
@@ -377,7 +377,7 @@ def construct_state_vector(assembly, augmented = False):
     assembly.derivs_prior = []
 
 def collect_state_vectors(titan,options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -415,7 +415,7 @@ def collect_state_vectors(titan,options):
     return current_state_vectors, state_vectors_prior, derivatives_prior
 
 def append_derivatives(titan,options,new_derivs):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -429,7 +429,7 @@ def append_derivatives(titan,options,new_derivs):
         _assembly.derivs_prior.append(new_derivs[i_assem])
 
 def write_dense_output(titan, options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -485,7 +485,7 @@ def write_dense_output(titan, options):
         df.to_csv(options.output_folder + '/Data/'+ 'data_smooth.csv',header=header,mode='a',index=False)
 
 def generate_dense_timestep(titan, options, interpolant, time):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -521,7 +521,7 @@ def generate_dense_timestep(titan, options, interpolant, time):
     
 
 def get_integrator_func(options, choice):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param options: Options or configuration object.
 :type options: Options
 :param choice: Value for choice.
@@ -643,7 +643,7 @@ AB_coeffs = {'1' : [       1.0],
 #############################################################################################################################################
 #############################################################################################################################################
 def explicit_euler(state_vectors,state_vectors_prior,derivatives_prior,dt,titan,options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param state_vectors: Value for state vectors.
 :type state_vectors: Any
 :param state_vectors_prior: Value for state vectors prior.
@@ -668,7 +668,7 @@ def explicit_euler(state_vectors,state_vectors_prior,derivatives_prior,dt,titan,
     return new_state_vectors, d_dt_state_vectors
 
 def explicit_bwd_diff(state_vectors,state_vectors_prior,derivatives_prior,dt,titan,options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param state_vectors: Value for state vectors.
 :type state_vectors: Any
 :param state_vectors_prior: Value for state vectors prior.
@@ -696,7 +696,7 @@ def explicit_bwd_diff(state_vectors,state_vectors_prior,derivatives_prior,dt,tit
     return new_state_vectors, d_dt_state_vectors
 
 def explicit_adams_bashforth_n(N,state_vectors,state_vectors_prior,derivatives_prior,dt,titan,options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param N: Integer value for n.
 :type N: int
 :param state_vectors: Value for state vectors.
@@ -728,7 +728,7 @@ def explicit_adams_bashforth_n(N,state_vectors,state_vectors_prior,derivatives_p
     return new_state_vectors, d_dt_state_vectors
 
 def explicit_rk_adapt_wrapper(algorithm, state_vectors,state_vectors_prior,derivatives_prior,dt,titan,options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param algorithm: Value for algorithm.
 :type algorithm: Any
 :param state_vectors: Value for state vectors.
@@ -760,7 +760,7 @@ def explicit_rk_adapt_wrapper(algorithm, state_vectors,state_vectors_prior,deriv
 
     if not hasattr(titan, 'rk_fun')   or recompute_params: 
         def rk_wrapper(titan,options,time,vector): 
-            """Documentation for the function.
+            """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -795,7 +795,7 @@ def explicit_rk_adapt_wrapper(algorithm, state_vectors,state_vectors_prior,deriv
     return unflatten_state_vectors(titan, options, titan.rk_adapt.y), None
 
 def proj_area_adapt_wrapper(N, state_vectors,state_vectors_prior,derivatives_prior,dt,titan,options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
     :param N: Integer value for n.
     :type N: int
     :param state_vectors: Value for state vectors.
@@ -885,7 +885,7 @@ def proj_area_adapt_wrapper(N, state_vectors,state_vectors_prior,derivatives_pri
 
 
 def explicit_rk_N(N,state_vectors,state_vectors_prior,derivatives_prior,dt,titan,options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
     :param N: Integer value for n.
     :type N: int
     :param state_vectors: Value for state vectors.
@@ -922,7 +922,7 @@ def explicit_rk_N(N,state_vectors,state_vectors_prior,derivatives_prior,dt,titan
     return new_state_vectors, k_n[0]
 
 def adaptive_integrator_selector(N_AB, N_RK,state_vectors,state_vectors_prior,derivatives_prior,dt,titan,options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
     :param N_AB: Integer value for n ab.
     :type N_AB: int
     :param N_RK: Integer value for n rk.
@@ -984,7 +984,7 @@ def adaptive_integrator_selector(N_AB, N_RK,state_vectors,state_vectors_prior,de
     return new_state_vectors, d_dt_state_vectors
     
 def unflatten_state_vectors(titan, options, state_vectors):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
     :param titan: TITAN simulation object.
     :type titan: object
     :param options: Options or configuration object.
@@ -1003,7 +1003,7 @@ def unflatten_state_vectors(titan, options, state_vectors):
     return new_state_vectors
 
 def flatten_state_vectors(state_vectors):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
     :param state_vectors: Value for state vectors.
     :type state_vectors: Any
     :return: Return value.
@@ -1014,7 +1014,7 @@ def flatten_state_vectors(state_vectors):
     return new_state_vectors
 
 def states_op(titan, options, state_vectors, operand, operation='sv+'):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
     :param titan: TITAN simulation object.
     :type titan: object
     :param options: Options or configuration object.

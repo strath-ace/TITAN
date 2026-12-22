@@ -53,7 +53,7 @@ class Material():
     """
     
     def __init__ (self, name, options):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param name: Name of the item.
 :type name: str
 :param options: Options or configuration object.

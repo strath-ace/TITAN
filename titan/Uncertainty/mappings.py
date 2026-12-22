@@ -88,7 +88,7 @@ def get_component_index_from_name(name : str, titan, assembly_index=0) -> int:
     :param name: Component name
     :type name: str
     :param titan: Base TITAN object
-    :type titan: Assembly_list
+    :type titan: AssemblyList
     :param assembly_index: Index of assembly to retreive component from, defaults to 0
     :type assembly_index: int, optional
 :return: Component index
@@ -182,7 +182,7 @@ def cartesian_callback(titan, options, assem_ids:list):
     """
     Constructs the position and velocity states based upon geodetic attributes for a set of assemblies defined by assem_ids
     :param titan: Base TITAN object
-    :type titan: Assembly_list
+    :type titan: AssemblyList
     :param options: Base TITAN options
     :type options: Options
     :param assem_ids: List of target assemblies
@@ -200,7 +200,7 @@ def state_vector_callback(titan, options, assem_ids:list):
     """
 Constructs the ECEF states based upon dynamic attributes for a set of assemblies defined by assem_ids
     :param titan: Base TITAN object
-    :type titan: Assembly_list
+    :type titan: AssemblyList
     :param options: Base TITAN options
     :type options: Options
     :param assem_ids: List of target assemblies
@@ -216,7 +216,7 @@ def dynamic_attributes_callback(titan, options, assem_ids : list):
     """
 Recalculates the dynamic attributes based upon ECEF states
     :param titan: Base TITAN object
-    :type titan: Assembly_list
+    :type titan: AssemblyList
     :param options: Base TITAN options
     :type options: Options
     :param assem_ids: List of target assemblies
@@ -236,7 +236,7 @@ def ECI_position_callback(titan, options, assem_ids : list):
     This function is a "callback" in that it is called after UQ mapping
 
     :param titan: Base TITAN object
-    :type titan: Assembly_list
+    :type titan: AssemblyList
     :param options: Base TITAN options
     :type options: Options
     :param assem_ids: List of target assemblies
@@ -379,13 +379,13 @@ callbacks = {cartesian_callback       : ['altitude','latitude','longitude','gamm
 class quat_rotation():
     """quat_rotation."""
     def __init__(self, d=3):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param d: Value for d.
 :type d: Any"""
         self.d = 3
         self.random_state = None
     def rvs(self, n=1):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param n: Integer value for n.
 :type n: int
 :return: Return value.

@@ -268,7 +268,7 @@ class PATO():
     """
 
     def __init__(self, options, len_facets, bloom_config, object_id = 0, temperature = 300):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param options: Options or configuration object.
 :type options: Options
 :param len_facets: Value for len facets.
@@ -322,7 +322,7 @@ class PATO():
 class bloom():
     """bloom."""
     def __init__(self, bloom_config):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param bloom_config: Value for bloom config.
 :type bloom_config: Any"""
 
@@ -341,7 +341,7 @@ class bloom():
 class Explosive():
     """Explosive."""
     def __init__(self, explosive_parameters=None):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param explosive_parameters: Value for explosive parameters.
 :type explosive_parameters: Any"""
 

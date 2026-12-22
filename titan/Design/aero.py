@@ -26,10 +26,14 @@ from scipy.stats import uniform_direction
 import concurrent.futures
 import configparser
 import pathlib
-import torch
-from gpytorch.likelihoods import GaussianLikelihood
+try:
+    import torch
+    from gpytorch.likelihoods import GaussianLikelihood
+except: print("Couldn't import pyTorch!")
 
-from ..Aerothermo.aerothermo import ray_trace, compute_aerodynamics, compute_aerothermodynamics, write_rays_to_vtk
+from ..Aerothermo.aerothermo import compute_aerodynamics, compute_aerothermodynamics
+from ..Aerothermo.raytracer import trace as ray_trace
+from ..Aerothermo.raytracer import write_rays_to_vtk
 from ..Configuration.configuration import read_config_file
 from ..Design.surrogates import SphericalGP, MultiOutputGP
 from ..Dynamics.propagation import collect_state_vectors, update_dynamic_attributes

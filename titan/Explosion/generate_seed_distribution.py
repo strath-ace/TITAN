@@ -253,7 +253,7 @@ def get_dists(X, k=2):
     return dists
 
 def distribution_generator(desired_law, return_law, weights = [0.1,1,0.1], n_frags=None, n_tests = 10, parameter_vector = None):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param desired_law: Value for desired law.
 :type desired_law: Any
 :param return_law: Value for return law.
@@ -282,7 +282,7 @@ def distribution_generator(desired_law, return_law, weights = [0.1,1,0.1], n_fra
     return np.mean(deltas)
 
 def log_spiral_3d(desired_law, return_law, weights = [0.1,1,0.1], n_frags=None, n_tests = 10, rng = None, parameter_vector = None,):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param desired_law: Value for desired law.
 :type desired_law: Any
 :param return_law: Value for return law.
@@ -310,7 +310,7 @@ def log_spiral_3d(desired_law, return_law, weights = [0.1,1,0.1], n_frags=None, 
     return np.mean(deltas)
 
 def optimal_seeds(n_fragments=24, method='anneal', desired_law = [6, -1.6], plot=True, obj_len=2, CoG=[0,0,0], compute_budget=2e5, rng=None):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param n_fragments: Integer value for n fragments.
 :type n_fragments: int
 :param method: Value for method.

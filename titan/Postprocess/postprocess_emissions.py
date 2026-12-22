@@ -39,7 +39,7 @@ from pathlib import Path
 
 
 def postprocess_emissions(options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this..
 :param options: Options or configuration object.
 :type options: Options"""
 
@@ -75,7 +75,7 @@ def postprocess_emissions(options):
         #output.generate_surface_solution_emissions(titan=titan, options=options, folder='Postprocess_emissions', iter_value = iter_value)
 
 def view_direction(titan, options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this..
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -144,7 +144,7 @@ def view_direction(titan, options):
 #        meshio.write(vol_mesh_filepath, trimesh, file_format="xdmf")
 
 def element_gas_densities(titan):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this..
 :param titan: TITAN simulation object.
 :type titan: object"""
 
@@ -190,7 +190,7 @@ def read_state(options, i=0):
     return titan
 
 def emissions(titan, options, iter_value):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this..
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -273,7 +273,7 @@ def emissions(titan, options, iter_value):
         )
 
 def line_of_sight(titan, options, iteration):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this..
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.

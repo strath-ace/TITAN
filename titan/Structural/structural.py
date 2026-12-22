@@ -31,7 +31,7 @@ from ..Forces.forces import compute_inertial_forces
 #save_vonMises = False
 
 def run_FENICS(titan, options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.

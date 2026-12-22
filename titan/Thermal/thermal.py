@@ -33,6 +33,7 @@ import requests
 import subprocess
 cutoff = 0.0
 
+#: devnote - 
 def compute_thermal(titan, options):
     """This top-level thermal call selects one of the thermal submodels (tetra, 0d, pato, byproducts) 
     and calls it
@@ -423,7 +424,7 @@ def compute_thermal_byproducts(titan, options, dt):
 
 
 def compute_black_body_emissions(titan, options, q = []):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -498,7 +499,7 @@ def compute_black_body_emissions(titan, options, q = []):
                 df.to_csv(options.output_folder + '/Data/'+ 'thermal_signature_'+str(titan.iter)+'_'+str(assembly.id)+'.csv', mode='a' ,header=not os.path.exists(options.output_folder + '/Data/'+ 'thermal_signature_'+str(titan.iter)+'_'+str(assembly.id)+'.csv'), index = False)
 
 def integrate_planck(lambd_min, lambd_max, T):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param lambd_min: Value for lambd min.
 :type lambd_min: Any
 :param lambd_max: Value for lambd max.
@@ -513,7 +514,7 @@ def integrate_planck(lambd_min, lambd_max, T):
     return integral
 
 def black_body(wavelength, T):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param wavelength: Numeric value for wavelength.
 :type wavelength: float
 :param T: Numeric value for t.
@@ -534,7 +535,7 @@ def black_body(wavelength, T):
     return b
 
 def compute_black_body_spectral_emissions(assembly, wavelength):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object
 :param wavelength: Numeric value for wavelength.
@@ -597,7 +598,7 @@ def compute_black_body_spectral_emissions(assembly, wavelength):
     return emissions, distribution
 
 def compute_particle_spectral_emissions_AlI(assembly, wavelength, wavelength_index):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object
 :param wavelength: Numeric value for wavelength.
@@ -726,7 +727,7 @@ def compute_particle_spectral_emissions_AlI(assembly, wavelength, wavelength_ind
     return emissions, distribution
 
 def compute_particle_spectral_emissions_OI(assembly, wavelength):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object
 :param wavelength: Numeric value for wavelength.
@@ -820,7 +821,7 @@ def compute_particle_spectral_emissions_OI(assembly, wavelength):
     return emissions, distribution
 
 def get_energy_levels(element):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param element: Value for element.
 :type element: Any
 :return: Return value.
@@ -899,7 +900,7 @@ def calculate_partition_function(levels, T_e):
 
 # Main execution
 def partition(element, temperature):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param element: Value for element.
 :type element: Any
 :param temperature: Numeric value for temperature.

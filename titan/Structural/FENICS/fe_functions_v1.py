@@ -81,7 +81,7 @@ def build_nullspace(V, x):
 
 
 def sigma(v, E):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param v: Value for v.
 :type v: Any
 :param E: Value for e.
@@ -94,7 +94,7 @@ def sigma(v, E):
     return 2.0*mu*sym(grad(v)) + lmbda*tr(sym(grad(v)))*Identity(len(v))
 
 def lumpedProject(main_FS,f):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param main_FS: Value for main fs.
 :type main_FS: Any
 :param f: Value for f.
@@ -180,7 +180,7 @@ def  run_FE(bcs, disp_funcs, CG_VFS, force_func, ds, monitor_convergence = False
     L = inner(force_func, v)*dx
 
     if verbose:
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
         :param bcs: Value for bcs.
         :type bcs: Any
         :param disp_funcs: Value for disp funcs.
@@ -268,7 +268,7 @@ def call_MPI(num_mpi_cores, mesh_filename, subdomain_filename, force_filename,
     rx, ry, rz = rotation
     # print ('Calling MPI with %i cores'%(num_mpi_cores), flush = True)
     if verbose:
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
         :param num_mpi_cores: Integer value for num mpi cores.
         :type num_mpi_cores: int
         :param mesh_filename: Value for mesh filename.
@@ -305,7 +305,7 @@ def run_FE_MPI(displacement_func_list, num_mpi_cores, mesh_filename,
              E, nu, rotation, verbose = verbose, output_folder = output_folder)
 
     with XDMFFile(output_folder + '/u1.xdmf') as f_in:
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
         :param displacement_func_list: List of displacement func.
         :type displacement_func_list: list
         :param num_mpi_cores: Integer value for num mpi cores.
@@ -339,7 +339,7 @@ def run_FE_MPI(displacement_func_list, num_mpi_cores, mesh_filename,
     
 
 def vonMises(displacement, DG_FS, E, project_type = 'normal'):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param displacement: Value for displacement.
 :type displacement: Any
 :param DG_FS: Value for dg fs.
@@ -361,7 +361,7 @@ def vonMises(displacement, DG_FS, E, project_type = 'normal'):
     return von_Mises
 
 def maxvonMises(vonMises_func, subdom_arr, vol_ids, yield_stress):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param vonMises_func: Value for vonmises func.
 :type vonMises_func: Any
 :param subdom_arr: Value for subdom arr.

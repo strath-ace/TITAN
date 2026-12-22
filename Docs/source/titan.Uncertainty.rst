@@ -46,10 +46,10 @@ Measurement
    :show-inheritance:
    :undoc-members:
 
-Uncertainty Utilities
+Sampling Utilities
 ------------------------------
 
-.. automodule:: titan.Uncertainty.utils
+.. automodule:: titan.Uncertainty.sampling
    :members:
    :show-inheritance:
    :undoc-members:

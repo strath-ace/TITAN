@@ -27,7 +27,7 @@ from ..Dynamics.quaternion_operations import quaternion_normalize
 from scipy.interpolate import PchipInterpolator
 
 def measurement_func(measurements, options, augmented_state=False, x=None):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param measurements: Value for measurements.
 :type measurements: Any
 :param options: Options or configuration object.
@@ -50,7 +50,7 @@ def measurement_func(measurements, options, augmented_state=False, x=None):
     return np.array(output_measures)
 
 def measurement_from_state(options, augmented=False, state_vector=None):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param options: Options or configuration object.
 :type options: Options
 :param augmented: Value for augmented.
@@ -111,7 +111,7 @@ class StateObservation():
     """StateObservation."""
     # This is a class that can provide a measurement from an available data source
     def __init__(self, kind='LUT', source=None, independent_variable='time', measurements = []):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param kind: Value for kind.
 :type kind: Any
 :param source: Value for source.
@@ -132,7 +132,7 @@ class StateObservation():
             self.interpolator = PchipInterpolator(x=x, y=ys)
 
     def observe(self, x):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param x: Numeric value for x.
 :type x: float
 :return: Return value.

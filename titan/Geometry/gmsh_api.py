@@ -22,7 +22,7 @@ import gmsh
 import numpy as np
 
 def mesh_Settings(gmsh):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 
     :param gmsh: Value for gmsh.
     :type gmsh: Any"""
@@ -38,7 +38,7 @@ def mesh_Settings(gmsh):
 
 def generate_inner_domain(mesh, assembly = [], write : bool = False, output_folder : str = '', output_filename : str = '', 
                           bc_ids : list[int] = [], ref_obj_override : str = None, min_size : float = None):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 
     :param mesh: Mesh object to build a volume mesh for.
     :type mesh: Mesh
@@ -201,7 +201,7 @@ def generate_inner_domain(mesh, assembly = [], write : bool = False, output_fold
     return coords, elements.astype(int), density_elem, tag_elem.astype(int)
 
 def generate_PATO_domain(obj, output_folder = ''):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param obj: Value for obj.
 :type obj: Any
 :param output_folder: Value for output folder.
@@ -265,7 +265,7 @@ def generate_PATO_domain(obj, output_folder = ''):
     gmsh.finalize()
 
 def object_physical(gmsh, init_ref_surf, end_ref_surf, ref_phys_surface, name, factory = None):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param gmsh: Value for gmsh.
 :type gmsh: Any
 :param init_ref_surf: Value for init ref surf.
@@ -290,7 +290,7 @@ def object_physical(gmsh, init_ref_surf, end_ref_surf, ref_phys_surface, name, f
     return end_ref_surf, ref_phys_surface  
 
 def physical_surf_from_list(gmsh, surf_list, ref_phys_surface, name):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param gmsh: Value for gmsh.
 :type gmsh: Any
 :param surf_list: List of surf.
@@ -303,7 +303,7 @@ def physical_surf_from_list(gmsh, surf_list, ref_phys_surface, name):
     gmsh.model.setPhysicalName(2, ref_phys_surface, name)
 
 def object_grid(gmsh, nodes, edges, facet_edges, ref, node_ref = 1, edge_ref = 1, surf_ref = 1, factory=None):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param gmsh: Value for gmsh.
 :type gmsh: Any
 :param nodes: Value for nodes.
@@ -360,7 +360,7 @@ def object_grid(gmsh, nodes, edges, facet_edges, ref, node_ref = 1, edge_ref = 1
     return node_ref, edge_ref, surf_ref
 
 def generate_cfd_domain(assembly, dim, ref_size_surf = 1.0, ref_size_far = 1.0, output_folder = '', output_grid = 'Grid.su2', options = None):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object
 :param dim: Value for dim.
@@ -427,7 +427,7 @@ def generate_cfd_domain(assembly, dim, ref_size_surf = 1.0, ref_size_far = 1.0, 
     gmsh.finalize()
 
 def outer_surface(gmsh,ref,surf_ref, xmin,xmax, ref_phys_surface, options = None):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param gmsh: Value for gmsh.
 :type gmsh: Any
 :param ref: Value for ref.

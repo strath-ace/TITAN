@@ -120,21 +120,21 @@ Projected (clamped) Gauss-Siedel solver
 		if np.linalg.norm(X-X_old)<epsilon: return X
 	return X
 
-def global_collision_physics(titan, options, collision_data=None, correction_only=False, recurse=0, correction_method = 'split'):
-	'''
-Simultaneous collision resolutiuon using Projected Gauss Siedel to solve the LCP problem
+def global_collision_physics(titan, options, collision_data : dict = None, correction_only : bool = False, recurse : int = 0, correction_method : str = 'split'):
+	''' Simultaneous collision resolutiuon using Projected Gauss Siedel to solve the LCP problem
+
 	:param titan: Object of class AssemblyList
-	:type titan: object
-	:param options: Object of class Options
+	:type titan: AssemblyList
+	:param options: Options or configuration object
 	:type options: Options
 	:param collision_data: Dict of collision data provided by collisions.update_and_check()
-	:type collision_data: Any
+	:type collision_data: dict
 	:param correction_only: Flag to only apply corrections instead of doing a full velocity update
-	:type correction_only: Any
+	:type correction_only: bool
 	:param recurse: Number of recursive corrections to apply
-	:type recurse: Any
+	:type recurse: int
 	:param correction_method: 'split'/'baumgarte'/'none' apply corrections via Split impulse or Baumgarte Stabilisation
-	:type correction_method: Any
+	:type correction_method: str
 '''
 	mass = []
 
@@ -213,7 +213,7 @@ Simultaneous collision resolutiuon using Projected Gauss Siedel to solve the LCP
 												  correction_method=correction_method)
 
 def impulse_update(options, ids, correction_method='split', correction_only=False, titan=None, v_physical = None, v_corrective = None):
-	"""Documentation for the function.
+	"""Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param options: Options or configuration object.
 :type options: Options
 :param ids: Value for ids.

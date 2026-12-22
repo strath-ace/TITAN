@@ -752,11 +752,12 @@ def compute_per_facet_flow_dir(assembly,flow_direction : np.ndarray, do_pfm=Fals
     velocity_resultant = velocity_resultant/velocity_norm
     return velocity_resultant, mach_resultant
 
-
+#: devnote - this function no longer only applies to aero contexts, it should be brought into propagation loops, 
+#  for order of operations reasons
 def sphere_of_influence_assembly_groups(assembly_list : list, sphere_radius : float):
     """Takes a list of assemblies and returns list of assembly groups by sphere of influence as well as mean flow direction and mapping dict
 
-    :param assembly_list: List of assembly.
+    :param assembly_list: List of assemblies.
     :type assembly_list: list
     :param sphere_radius: Value for sphere radius.
     :type sphere_radius: Float

@@ -20,7 +20,9 @@
 """bloom module."""
 import subprocess
 import os
-
+from ..Geometry.gmf_to_su2 import gmf_to_su2
+from ..Geometry.su2_to_gmf import su2_to_gmf
+from ..Geometry.su2tomsh_amg import su2_to_msh
 class Bloom():
     """Store boundary-layer prism-mesh settings for SU2 grid generation."""
     def __init__(self, flag = False, layers = 20, spacing = 0.0006, growth_rate = 1.075):
@@ -73,17 +75,17 @@ class Bloom():
         self.growth_rate = value
 
 
-def create_bloom_config(num_obj, bloom, options, path):
+def create_bloom_config(num_obj : int, bloom : str, options, path : str):
     """Write the boundary-layer configuration file consumed by SU2.
 
-:param num_obj: Integer value for num obj.
-:type num_obj: int
-:param bloom: Boundary-layer settings to serialize.
-:type bloom: Any
-:param options: Options or configuration object.
-:type options: Options
-:param path: Output path relative to the simulation output folder.
-:type path: str"""
+    :param num_obj: Integer value for num obj.
+    :type num_obj: int
+    :param bloom: Boundary-layer settings to serialize.
+    :type bloom: str
+    :param options: Options or configuration object.
+    :type options: Options
+    :param path: Output path relative to the simulation output folder.
+    :type path: str"""
 
     try: os.remove(options.output_folder + path)
     except: pass
@@ -119,23 +121,23 @@ def create_bloom_config(num_obj, bloom, options, path):
     pass
 
 
-def generate_BL_CFD(j, options, num_obj, bloom, input_grid, output_grid):
+def generate_BL_CFD(j : int, options, num_obj : int, bloom : str, input_grid : str, output_grid : str):
     """Generate the next CFD grid with boundary-layer refinement.
 
-:param j: Boundary-layer generation pass index.
-:type j: Any
-:param options: Options or configuration object.
-:type options: Options
-:param num_obj: Number of surface objects in the mesh.
-:type num_obj: int
-:param bloom: Boundary-layer mesh settings.
-:type bloom: Any
-:param input_grid: Input SU2 grid basename.
-:type input_grid: Any
-:param output_grid: Output SU2 grid basename.
-:type output_grid: Any
-"""
-    path = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    :param j: Boundary-layer generation pass index.
+    :type j: int
+    :param options: Options or configuration object.
+    :type options: Options
+    :param num_obj: Number of surface objects in the mesh.
+    :type num_obj: int
+    :param bloom: Boundary-layer mesh settings.
+    :type bloom: str
+    :param input_grid: Input SU2 grid basename.
+    :type input_grid: str
+    :param output_grid: Output SU2 grid basename.
+    :type output_grid: str
+    """
+    path = os.path.expandvars('$TITAN_PATH')
 
     path_folder = '/CFD_Grid/Bloom/'
 
@@ -145,17 +147,18 @@ def generate_BL_CFD(j, options, num_obj, bloom, input_grid, output_grid):
     subprocess.run(['python', path+'/Executables/su2io/su2gmf/gmf_to_su2.py', '-m', options.output_folder+'/CFD_Grid/Bloom/'+input_grid+str(j)+'_BL.meshb', '-b', options.output_folder +'/CFD_Grid/'+input_grid+'.su2', '-o', options.output_folder+'/CFD_Grid/'+output_grid])
 
 def generate_PATO_mesh(options, object_id, bloom):
-    """Documentation for the function.
-:param options: Options or configuration object.
-:type options: Options
-:param object_id: Integer value for object id.
-:type object_id: int
-:param bloom: Value for bloom.
-:type bloom: Any"""
+    """Uses the bloom pipeline to make prismatic layers inside an object for PATO
+    
+    :param options: Options or configuration object.
+    :type options: Options
+    :param object_id: Integer value for object id.
+    :type object_id: int
+    :param bloom: Bloom options.
+    :type bloom: str"""
 
     print('Generating PATO mesh ...')
 
-    path = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    path = os.path.expandvars('$TITAN_PATH')
 
     path_folder = '/PATO_'+str(object_id)+'/mesh/'
 
@@ -164,10 +167,12 @@ def generate_PATO_mesh(options, object_id, bloom):
 
     create_bloom_config(1, bloom, options, path_folder)
 
-    subprocess.run(['python', path+'/Executables/su2_to_gmf.py', '-m' ,options.output_folder + path_folder +input_grid+'.su2','-o',options.output_folder+path_folder+input_grid])
-    subprocess.run([path+'/Executables/amg_bloom', '-in', options.output_folder+path_folder+input_grid+'.meshb', '-bl-data',options.output_folder+path_folder+"bloom", '-bl-hybrid', '-out', options.output_folder+path_folder+input_grid+'_PL', '-hmsh'])
-    subprocess.run(['python', path+'/Executables/gmf_to_su2.py', '-m', options.output_folder+path_folder+input_grid+'_PL.meshb', '-b', options.output_folder +path_folder+input_grid+'.su2', '-o', options.output_folder+path_folder+output_grid])
-    subprocess.run(['python', path+'/Executables/su2tomsh-amg.py', options.output_folder+path_folder+output_grid+".su2"])
-    subprocess.run(['mv', 'mesh.msh', options.output_folder+path_folder])
-    subprocess.run(['rm', '/'+options.output_folder+path_folder+'*.meshb'])
-    subprocess.run(['rm', '/'+options.output_folder+path_folder+'*.su2'])
+    su2_to_gmf(options.output_folder + path_folder +input_grid+'.su2', "", options.output_folder+path_folder+input_grid, 'all')
+
+    process = subprocess.run([path+'/Executables/amg_bloom', '-in', options.output_folder+path_folder+input_grid+'.meshb', '-bl-data',options.output_folder+path_folder+"bloom", '-bl-hybrid', '-out', options.output_folder+path_folder+input_grid+'_PL', '-hmsh'])
+    if not process.returncode == 0: raise Exception('Error running bloom!')
+    gmf_to_su2(options.output_folder+path_folder+input_grid+'_PL.meshb', "", options.output_folder +path_folder+input_grid+'.su2', options.output_folder+path_folder+output_grid)
+    su2_to_msh(options.output_folder+path_folder+output_grid+".su2", options.output_folder+path_folder+'/mesh.msh')
+
+    #process = subprocess.run(['rm', '/'+options.output_folder+path_folder+'*.meshb'])
+    #process = subprocess.run(['rm', '/'+options.output_folder+path_folder+'*.su2'])

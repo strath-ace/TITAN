@@ -18,7 +18,7 @@ def generate_collision_handler(titan, options):
 	"""Create trimesh collision managers and register each assembly mesh.
 
 	:param titan: Simulation container whose assemblies provide collision meshes.
-	:type titan: Assembly_list
+	:type titan: AssemblyList
 	:param options: Simulation options (reserved for API consistency).
 	:type options: Options
 	"""
@@ -32,7 +32,7 @@ def delete_collision_handler(titan, options):
 	"""Release collision-manager references held by each assembly.
 
 	:param titan: Simulation container whose assembly managers are cleared.
-	:type titan: Assembly_list
+	:type titan: AssemblyList
 	:param options: Simulation options (reserved for API consistency).
 	:type options: Options
 	"""
@@ -44,7 +44,7 @@ def update_collision_mesh(titan, options):
 	"""Place registered collision meshes in the frame of the largest assembly.
 
 	:param titan: Simulation container holding assemblies and collision managers.
-	:type titan: Assembly_list
+	:type titan: AssemblyList
 	:param options: Simulation options (reserved for API consistency).
 	:type options: Options
 	"""
@@ -76,7 +76,7 @@ def update_collision_mesh_time(titan, options, dt):
 	angular velocities before updating each registered collision mesh.
 
 	:param titan: Simulation container holding assemblies and collision managers.
-	:type titan: Assembly_list
+	:type titan: AssemblyList
 	:param options: Simulation options (reserved for API consistency).
 	:type options: Options
 	:param dt: Projection interval in seconds.
@@ -114,7 +114,7 @@ def generate_surface(titan, options):
 	"""Export collision geometry for visual inspection.
 
 	:param titan: Simulation container whose collision geometry is exported.
-	:type titan: Assembly_list
+	:type titan: AssemblyList
 	:param options: Simulation options used to locate output files.
 	:type options: Options
 	"""
@@ -331,7 +331,7 @@ Impulsive single-collision resolution
 
 
 def collision_physics_simultaneous(titan, options):
-	"""Documentation for the function.
+	"""Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 	:param titan: TITAN simulation object.
 	:type titan: object
 	:param options: Options or configuration object.
@@ -341,7 +341,7 @@ def collision_physics_simultaneous(titan, options):
 	#Can be improved for speed
 	
 	def sign(a=-1,b=-1,i = 0):
-		"""Documentation for the function.
+		"""Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 		:param a: Value for a.
 		:type a: Any
 		:param b: Value for b.
@@ -608,7 +608,7 @@ Update collision mesh and check for collisions
 	return collided, depth, collision_data
 
 def updated_fixed_contacts(titan, options, dt, collision_data):
-	"""Documentation for the function.
+	"""Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 	:param titan: TITAN simulation object.
 	:type titan: object
 	:param options: Options or configuration object.
@@ -673,7 +673,7 @@ def select_contacts(contact_data, depths, collision_data, assem_indices):
 :rtype: Any
 """
 	def col_append(index):
-		"""Documentation for the function.
+		"""Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 		:param index: Integer value for index.
 		:type index: int"""
 		collision_data["assembly"].append([assem_indices[0],assem_indices[1]])

@@ -40,7 +40,7 @@ class Solver():
     """
 
     def __init__(self, restart, su2, freestream):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param restart: Value for restart.
 :type restart: Any
 :param su2: Value for su2.
@@ -90,7 +90,7 @@ class Solver_Freestream_Conditions():
     """
 
     def __init__(self,freestream):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param freestream: Value for freestream.
 :type freestream: Any"""
         #: [str] Initialization option to be used to compute the freestream (Default = TD_CONDITIONS)
@@ -140,7 +140,7 @@ class Solver_BC():
     """
 
     def __init__(self, assembly, su2):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object
 :param su2: Value for su2.
@@ -190,7 +190,7 @@ class Solver_Numerical_Method():
     """
 
     def __init__ (self, su2):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param su2: Value for su2.
 :type su2: Any"""
         #[str] Method to compute the gradients (Default = WEIGHTED_LEAST_SQUARES)
@@ -216,7 +216,7 @@ class Flow_Numerical_Method():
     """
 
     def __init__(self, su2):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param su2: Value for su2.
 :type su2: Any"""
         #: [str] Convective method (AUSM, AUSMPLUSUP2)
@@ -266,7 +266,7 @@ class Solver_Input_Output():
     """
 
     def __init__(self,it, iteration, output_folder, cluster_tag, input_grid):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param it: Value for it.
 :type it: Any
 :param iteration: Value for iteration.
@@ -318,7 +318,7 @@ class SU2_Config():
     """
 
     def __init__(self,freestream, assembly, restart, it, iteration, su2, options, cluster_tag, input_grid):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param freestream: Value for freestream.
 :type freestream: Any
 :param assembly: Assembly object to process.
@@ -520,10 +520,11 @@ def read_vtk_from_su2_v2(filename, assembly_coords, idx_inv,  options, freestrea
 
 def split_aerothermo(total_aerothermo, assembly_list):
     """Split the solution into the different assemblies used in the CFD simulation
-:param total_aerothermo: Value for total aerothermo.
-:type total_aerothermo: Any
-:param assembly_list: List of assembly.
-:type assembly_list: list"""
+
+    :param total_aerothermo: Value for total aerothermo.
+    :type total_aerothermo: Any
+    :param assembly_list: List of assembly.
+    :type assembly_list: list"""
     first_node = 0
     last_node = 0
 
@@ -856,7 +857,7 @@ def run_AMG(options, assembly_list, cluster_tag, iteration, free, su2, n):
 
 
 def post_process_CFD_solution(options, assembly_list, iteration, adapt_iter, cluster_tag, free):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param options: Options or configuration object.
 :type options: Options
 :param assembly_list: List of assembly.

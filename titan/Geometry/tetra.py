@@ -21,7 +21,7 @@
 import numpy as np
 
 def inertia_tetra(v0,v1,v2,v3,vol, COG, rho):    
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param v0: Value for v0.
 :type v0: Any
 :param v1: Value for v1.
@@ -91,7 +91,7 @@ def inertia_tetra(v0,v1,v2,v3,vol, COG, rho):
     return inertia
 
 def vol_tetra(v0,v1,v2,v3):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param v0: Value for v0.
 :type v0: Any
 :param v1: Value for v1.

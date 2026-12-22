@@ -216,7 +216,7 @@ def demise_components(titan, i, joints_id, options):
 
 
 def check_breakup_v2(titan, options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -438,7 +438,7 @@ def check_breakup_v2(titan, options):
 
 
 def check_breakup(titan, options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.

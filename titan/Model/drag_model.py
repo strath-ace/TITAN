@@ -23,7 +23,7 @@ import pandas as pd
 import os
 
 def read_csv(filename = ""):
-	"""Documentation for the function.
+	"""Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param filename: Path to the relevant file.
 :type filename: str
 :return: Return value.
@@ -34,7 +34,7 @@ def read_csv(filename = ""):
 	return f
 
 def drag_galileo(Mach):
-	"""Documentation for the function.
+	"""Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param Mach: Value for mach.
 :type Mach: Any
 :return: Return value.

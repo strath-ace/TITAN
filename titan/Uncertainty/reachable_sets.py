@@ -347,7 +347,7 @@ def get_aero_configs(assembly, options) -> dict[AeroAttitude]:
     return aero_configs
 
 def rk_N(N,state,dt,assembly,options,aero_config,phi):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param N: Integer value for n.
 :type N: int
 :param state_vectors: Value for state vectors.

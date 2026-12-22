@@ -1,7 +1,19 @@
-import gpytorch as gpt
-import torch
 import numpy as np
 
+try:
+    import gpytorch as gpt
+    import torch
+except: 
+    print('Could not find pyTorch installation!')
+    
+    class gpt():
+        class kernels():
+            class Kernel():
+                pass
+        class models():
+            class ExactGP():
+                pass
+                
 class ChordalKernel(gpt.kernels.Kernel):
     has_lengthscale = True
 

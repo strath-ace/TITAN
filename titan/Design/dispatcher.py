@@ -79,7 +79,7 @@ def wrapper(titan, options, i_sample : int, vector : np.ndarray):
     """Maps the given vector to a TITAN simulation and dispatches it
 
     :param titan: Base TITAN object
-    :type titan: Assembly_list
+    :type titan: AssemblyList
     :param options: Base Options object
     :type options: Options
     :param i_sample: Sample number

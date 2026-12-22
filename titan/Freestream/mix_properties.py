@@ -66,7 +66,7 @@ def compute_mole_fraction(species_index : list[str], mass_fraction : np.ndarray)
     return mole_fraction
 
 def compute_gas_contant_mean(species_index, mole_fraction):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param species_index: Value for species index.
 :type species_index: Any
 :param mole_fraction: Value for mole fraction.
@@ -90,7 +90,7 @@ def compute_gas_contant_mean(species_index, mole_fraction):
     return R_mean
 
 def compute_gamma_mean(species_index, percent_gas):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param species_index: Value for species index.
 :type species_index: Any
 :param percent_gas: Value for percent gas.
@@ -111,7 +111,7 @@ def compute_gamma_mean(species_index, percent_gas):
     return gamma_mean
 
 def compute_cp_mean(species_index, percent_gas, temperature):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param species_index: Value for species index.
 :type species_index: Any
 :param percent_gas: Value for percent gas.
@@ -169,7 +169,7 @@ def compute_cp_mean(species_index, percent_gas, temperature):
 
 
 def compute_mass_mean(species_index, percent_gas):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param species_index: Value for species index.
 :type species_index: Any
 :param percent_gas: Value for percent gas.
@@ -199,7 +199,7 @@ def compute_mass_mean(species_index, percent_gas):
     return mass_mean
 
 def compute_omega_mean(species_index, percent_gas):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param species_index: Value for species index.
 :type species_index: Any
 :param percent_gas: Value for percent gas.
@@ -221,7 +221,7 @@ def compute_omega_mean(species_index, percent_gas):
     return omega_mean
 
 def compute_diameter_mean(species_index, percent_gas):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param species_index: Value for species index.
 :type species_index: Any
 :param percent_gas: Value for percent gas.
@@ -243,7 +243,7 @@ def compute_diameter_mean(species_index, percent_gas):
     return diameter_mean
 
 def compute_sutherland(species_index, percent_gas, temperature):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param species_index: Value for species index.
 :type species_index: Any
 :param percent_gas: Value for percent gas.
@@ -407,7 +407,7 @@ def compute_stagnation(free, options):
         free.mu_s = compute_sutherland(species_index = free.species_index, percent_gas = free.mole_fraction, temperature = free.T1_s)
 
 def interpolate_atmosphere_knudsen(name, lref, altitude, options, latlon = None, epoch = None):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param name: Name of the item.
 :type name: str
 :param lref: Value for lref.

@@ -31,7 +31,7 @@ class UQMapper(MutableSequence):
     """UQMapper."""
     ## Once approprUQ Mapper
     def __init__(self, titan, options):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -44,7 +44,7 @@ class UQMapper(MutableSequence):
         for key in ma.callbacks.keys(): self.callback_flags[key] = False
 
     def __getitem__(self, idx : int):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param idx: Value for idx.
 :type idx: Any
 :return: Return value.
@@ -52,7 +52,7 @@ class UQMapper(MutableSequence):
         return self.parameters[idx]
 
     def __setitem__(self, idx : int, parameter_data):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param idx: Value for idx.
 :type idx: Any
 :param parameter_data: Value for parameter data.
@@ -64,19 +64,19 @@ class UQMapper(MutableSequence):
             raise Exception('Error setting UQ parameter {} with error: {}'.format(idx,e))
 
     def __delitem__(self, idx : int):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param idx: Value for idx.
 :type idx: Any"""
         del self.parameters[idx]
 
     def __len__(self):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :return: Return value.
 :rtype: Any"""
         return len(self.parameters)
 
     def insert(self, idx : int, parameter_data):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param idx: Value for idx.
 :type idx: Any
 :param parameter_data: Value for parameter data.
@@ -88,7 +88,7 @@ class UQMapper(MutableSequence):
             raise Exception('Error setting UQ parameter {} with error: {}'.format(idx,e))
         
     def parse_uq_yaml(self, titan, filepath):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param filepath: Path to the relevant file.
@@ -124,7 +124,7 @@ class UQMapper(MutableSequence):
 
 
     def map_from_seed(self, seed, titan, options):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
         :param seed: Value for seed.
         :type seed: Any
         :param titan: TITAN simulation object.
@@ -188,7 +188,7 @@ class UQMapper(MutableSequence):
         return sample_out
 
     def map_from_vector(self, vector : np.ndarray, titan, options):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
         :param vector: _description_
         :type vector: np.ndarray
         :param titan: Object of class AssemblyList
@@ -217,7 +217,7 @@ class UQMapper(MutableSequence):
 class UQMapObject():
     """UQMapObject."""
     def __init__(self, param_name, param_object, param_assign_loc, code, callback = None):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
         :param param_name: Value for param name.
         :type param_name: Any
         :param param_object: Value for param object.
@@ -236,7 +236,7 @@ class UQMapObject():
         self.code = code
     
     def resolve_object(self, titan, options):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -253,7 +253,7 @@ class UQMapObject():
             self.assign_obj =  return_obj
     
     def assign(self, value, titan, options):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 
         :param value: Numeric value for value.
         :type value: float
@@ -269,7 +269,7 @@ class UQMapObject():
         setattr(self.assign_obj,self.assign_location[0], new_value)
 
 def report_outputs_from_csv(output_folder, output_dict, all_components, write=True):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 
     :param output_folder: Value for output folder.
     :type output_folder: Any
@@ -338,7 +338,7 @@ def report_outputs_from_csv(output_folder, output_dict, all_components, write=Tr
     return header, values
 
 def get_survivors_map(data, assembly_data, filter_alt=1000):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param data: Value for data.
 :type data: Any
 :param assembly_data: Value for assembly data.
@@ -362,7 +362,7 @@ def get_survivors_map(data, assembly_data, filter_alt=1000):
     return survivor_map
 
 def get_component_map(assembly_data, component_list):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly_data: Value for assembly data.
 :type assembly_data: Any
 :param component_list: List of component.
@@ -375,7 +375,7 @@ def get_component_map(assembly_data, component_list):
     return last_obj_data.set_index('Obj_name')['Assembly_ID'].to_dict()
 
 def collate_QoI(seedlist, base_folder, campaign_seed = 0, subfolder_name='MC_'):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param seedlist: List of seedlist.
 :type seedlist: list
 :param base_folder: Value for base folder.

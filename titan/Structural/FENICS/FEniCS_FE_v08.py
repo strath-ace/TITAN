@@ -45,7 +45,7 @@ except:
 
 
 def generate_xdmf_mesh(vtk_vol_mesh_filename, xdmf_mesh_filename):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param vtk_vol_mesh_filename: Value for vtk vol mesh filename.
 :type vtk_vol_mesh_filename: str
 :param xdmf_mesh_filename: Value for xdmf mesh filename.
@@ -58,7 +58,7 @@ def generate_xdmf_mesh(vtk_vol_mesh_filename, xdmf_mesh_filename):
     meshio.write_points_cells(xdmf_mesh_filename,coords,cells)
     
 def save_force_xdmf(force_func, mesh, filename = 'force.xdmf', verbose = False):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param force_func: Value for force func.
 :type force_func: Any
 :param mesh: Value for mesh.
@@ -74,7 +74,7 @@ def save_force_xdmf(force_func, mesh, filename = 'force.xdmf', verbose = False):
     if verbose: print('Saved force xdmf', flush = True)
     
 def create_bcs(subdomains, CG_VFS, assembly, verbose = False):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param subdomains: Value for subdomains.
 :type subdomains: Any
 :param CG_VFS: Value for cg vfs.
@@ -103,7 +103,7 @@ def create_bcs(subdomains, CG_VFS, assembly, verbose = False):
     return bcs_1, bcs_2
 
 def generate_subdomains(mesh,filename, save_subdomain = False, subdomains_filename = '', subdomains_3d_filename='', verbose = False):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param mesh: Value for mesh.
 :type mesh: Any
 :param filename: Path to the relevant file.
@@ -137,7 +137,7 @@ def generate_subdomains(mesh,filename, save_subdomain = False, subdomains_filena
     return subdomains, subdomains_3d
 
 def load_subdomains(mesh, subdomains_filename, subdomains_3d_filename, verbose = False):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param mesh: Value for mesh.
 :type mesh: Any
 :param subdomains_filename: Value for subdomains filename.
@@ -163,7 +163,7 @@ def load_subdomains(mesh, subdomains_filename, subdomains_3d_filename, verbose =
 
 
 def save_subdomains(mesh, subdomains, subdomains_filename):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param mesh: Value for mesh.
 :type mesh: Any
 :param subdomains: Value for subdomains.
@@ -192,7 +192,7 @@ def run_fenics(forces, num_surf_points, vol_bc_dict, iteration = 0, verbose = Fa
 
     if verbose: print ('Loading volume mesh', flush = True)
     with XDMFFile(vol_mesh_filename) as infile:
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
         :param forces: Value for forces.
         :type forces: list[float]
         :param num_surf_points: Integer value for num surf points.

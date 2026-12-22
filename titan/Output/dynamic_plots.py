@@ -3,7 +3,7 @@ from matplotlib import pyplot as plt
 import numpy as np
 
 def initialise_figs(titan, options, geodetic_pos=True):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 
     :param titan: TITAN simulation object.
     :type titan: object
@@ -66,7 +66,7 @@ def initialise_figs(titan, options, geodetic_pos=True):
     return plot_parameters
 
 def update_plot_parameters(assembly,plot_parameters, time, geodetic_pos=True):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 
     :param assembly: Assembly object to process.
     :type assembly: object

@@ -32,7 +32,7 @@ except ImportError:
     #sys.exit(1)
 
 def output_stats(stats_dict,filepath):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param stats_dict: Dictionary of stats.
 :type stats_dict: dict
 :param filepath: Path to the relevant file.
@@ -44,7 +44,7 @@ def output_stats(stats_dict,filepath):
                     mode='a',header=do_header, index=False)
 
 def mesh_verify_selected(fix=True, merge_dist=0.0):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param fix: Value for fix.
 :type fix: Any
 :param merge_dist: Value for merge dist.

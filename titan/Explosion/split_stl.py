@@ -5,7 +5,7 @@ import os
 
 
 def stl_split(directory,filename):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param directory: Filesystem directory path.
 :type directory: str
 :param filename: Path to the relevant file.

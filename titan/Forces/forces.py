@@ -131,7 +131,7 @@ def compute_inertial_forces(assembly, options):
 
 
 def compute_coefficients(todo):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param todo: Value for todo.
 :type todo: Any"""
     pass

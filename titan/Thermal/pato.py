@@ -93,7 +93,7 @@ def setup_PATO_simulation(obj, time, time_step, iteration, options, hf, Tinf):
     return time_to_postprocess
 
 def write_material_properties(options, obj):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param options: Options or configuration object.
 :type options: Options
 :param obj: Value for obj.
@@ -232,7 +232,7 @@ def write_All_run(options, obj, time, time_step, iteration):
     start_time = round(time, 5)
 
     time_step_to_delete = round(start_time - options.pato.prev_dt, 5)
-    iteration_to_delete = int((iteration-1)*time_step/options.pato.time_step)
+    iteration_to_delete = int((iteration-1)*time_step/options.pato.substeps)
 
     print('copying BC:', end_time, ' - ', start_time)
 
@@ -272,8 +272,31 @@ def write_All_run(options, obj, time, time_step, iteration):
         f.write('$sed_cmd -i "s/numberOfSubdomains \\+[0-9]*;/numberOfSubdomains ""$NPROCESSOR"";/g" system/subMat1/decomposeParDict\n')
         f.write('cp qconv/BC_'+str(start_time) + ' qconv/BC_' + str(end_time) + '\n')
         f.write('mpiexec -np $NPROCESSOR PATOx -parallel \n')
-        f.write('TIME_STEP='+str(time_step)+' \n')
+        f.write('TIME_STEP='+str(end_time)+' \n')
         f.write('MAT_NAME=subMat1 \n')
+        f.write('for processor in processor[0-9]*; do\n')
+        f.write('    [ -d "$processor" ] || continue\n')
+        f.write('    output_dir_match=\n')
+        f.write('    for output_dir in "$processor"/[0-9]*; do\n')
+        f.write('        [ -d "$output_dir" ] || continue\n')
+        f.write('        output_time=${output_dir##*/}\n')
+        f.write('        if [ "$(printf "%.5f" "$output_time")" = "$(printf "%.5f" "$TIME_STEP")" ]; then\n')
+        f.write('            if [ -n "$output_dir_match" ]; then\n')
+        f.write('                echo "Multiple PATO output directories round to $TIME_STEP in $processor" >&2\n')
+        f.write('                exit 1\n')
+        f.write('            fi\n')
+        f.write('            output_dir_match="$output_dir"\n')
+        f.write('        fi\n')
+        f.write('    done\n')
+        f.write('    if [ -z "$output_dir_match" ]; then\n')
+        f.write('        echo "Missing PATO output time $TIME_STEP in $processor" >&2\n')
+        f.write('        exit 1\n')
+        f.write('    fi\n')
+        f.write('    target_dir="$processor/$TIME_STEP"\n')
+        f.write('    if [ "$output_dir_match" != "$target_dir" ]; then\n')
+        f.write('        mv "$output_dir_match" "$target_dir" || exit 1\n')
+        f.write('    fi\n')
+        f.write('done\n')
         for n in range(options.pato.n_cores):
             f.write('cd processor' + str(n) + '/\n')
             f.write('cp -r "$TIME_STEP/$MAT_NAME"/* "$TIME_STEP" \n')
@@ -994,7 +1017,7 @@ def write_origin_folder(options, obj):
     pass
 
 def write_PATO_BC(options, obj, time, conv_heatflux, freestream_temperature):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param options: Options or configuration object.
 :type options: Options
 :param obj: Value for obj.
@@ -1118,10 +1141,10 @@ def write_system_folder(options, object_id, time, time_step):
 :type time: float
 :param time_step: Value for time step.
 :type time_step: Any"""
-    start_time = time
-    end_time = time+time_step
-    wrt_interval = time_step
-    pato_time_step = round(time_step/options.pato.time_step,5)#round(time_step*options.pato.time_step,6)
+    start_time = round(time, 5)
+    end_time = round(start_time + time_step, 5)
+    wrt_interval = end_time - start_time
+    pato_time_step = wrt_interval/options.pato.substeps
     print('#### PATO STEP {} ####'.format(pato_time_step))
 
     with open(options.output_folder + '/PATO_'+str(object_id)+'/system/controlDict', 'w') as f:
@@ -1596,7 +1619,7 @@ def postprocess_PATO_solution(options, obj, time_to_read):
         obj.pato.molten[obj.temperature >= obj.material.meltingTemperature] = 1
 
 def postprocess_mass_inertia(obj, options, time_to_read):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param obj: Value for obj.
 :type obj: Any
 :param options: Options or configuration object.
@@ -1668,7 +1691,7 @@ def postprocess_mass_inertia(obj, options, time_to_read):
         f.truncate()  # Truncate the file to remove any leftover content
 
 def mapping_facetCOG_TITAN_PATO(facet_COG, vtk_COG):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param facet_COG: Value for facet cog.
 :type facet_COG: Any
 :param vtk_COG: Value for vtk cog.
@@ -1692,7 +1715,7 @@ def mapping_facetCOG_TITAN_PATO(facet_COG, vtk_COG):
     return mapping
 
 def interpolateNearestCOG(facet_COG, input_COG, input_array):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param facet_COG: Value for facet cog.
 :type facet_COG: Any
 :param input_COG: Value for input cog.
@@ -1728,7 +1751,7 @@ def interpolateNearestCOG(facet_COG, input_COG, input_array):
     return value    
 
 def retrieve_surface_vtk_data(n_proc, path, time_to_read):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param n_proc: Integer value for n proc.
 :type n_proc: int
 :param path: Value for path.
@@ -1765,7 +1788,7 @@ def retrieve_surface_vtk_data(n_proc, path, time_to_read):
     return vtk_data
 
 def retrieve_volume_vtk_data(n_proc, path, time_to_read):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param n_proc: Integer value for n proc.
 :type n_proc: int
 :param path: Value for path.
@@ -1816,7 +1839,7 @@ def retrieve_volume_vtk_data(n_proc, path, time_to_read):
     return vtk_data
 
 def compute_heat_conduction(assembly):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object"""
 
@@ -1834,7 +1857,7 @@ def compute_heat_conduction(assembly):
             compute_heat_conduction_on_surface(obj_A, obj_B)
 
 def identify_object_connections(assembly):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object"""
 
@@ -1868,7 +1891,7 @@ def identify_object_connections(assembly):
 
 
 def compute_heat_conduction_on_surface(obj_A, obj_B):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param obj_A: Value for obj a.
 :type obj_A: Any
 :param obj_B: Value for obj b.
@@ -1894,7 +1917,7 @@ def compute_heat_conduction_on_surface(obj_A, obj_B):
 
 
 def adjacent_facets(facet_COG_A, facet_COG_B):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param facet_COG_A: Value for facet cog a.
 :type facet_COG_A: Any
 :param facet_COG_B: Value for facet cog b.

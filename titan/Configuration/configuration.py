@@ -227,27 +227,28 @@ class Dynamics():
 class CFD():
     """CFD."""
     def __init__(self, solver = 'NAVIER_STOKES', cfl = 0.5, iters= 1, muscl = 'NO', conv_method = 'AUSM', adapt_iter = 2, cores = 1, cfd_restart = False, restart_grid = 0, restart_iter = 0):
-        """Documentation for the function.
-:param solver: Value for solver.
-:type solver: Any
-:param cfl: Value for cfl.
-:type cfl: Any
-:param iters: Value for iters.
-:type iters: Any
-:param muscl: Value for muscl.
-:type muscl: Any
-:param conv_method: Value for conv method.
-:type conv_method: Any
-:param adapt_iter: Value for adapt iter.
-:type adapt_iter: Any
-:param cores: Value for cores.
-:type cores: Any
-:param cfd_restart: Value for cfd restart.
-:type cfd_restart: Any
-:param restart_grid: Value for restart grid.
-:type restart_grid: Any
-:param restart_iter: Value for restart iter.
-:type restart_iter: Any"""
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
+
+        :param solver: Value for solver.
+        :type solver: Any
+        :param cfl: Value for cfl.
+        :type cfl: Any
+        :param iters: Value for iters.
+        :type iters: Any
+        :param muscl: Value for muscl.
+        :type muscl: Any
+        :param conv_method: Value for conv method.
+        :type conv_method: Any
+        :param adapt_iter: Value for adapt iter.
+        :type adapt_iter: Any
+        :param cores: Value for cores.
+        :type cores: Any
+        :param cfd_restart: Value for cfd restart.
+        :type cfd_restart: Any
+        :param restart_grid: Value for restart grid.
+        :type restart_grid: Any
+        :param restart_iter: Value for restart iter.
+        :type restart_iter: Any"""
         
         #: [str] Name of the CFD solver
         self.solver = solver
@@ -282,7 +283,7 @@ class CFD():
 class Bloom():
     """Bloom."""
     def __init__(self, flag = False, layers = 20, spacing = 0.0006, growth_rate = 1.075):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
         :param flag: Flag for flag.
         :type flag: bool
         :param layers: Value for layers.
@@ -307,7 +308,7 @@ class Bloom():
 class Amg():
     """Amg."""
     def __init__(self, flag = False, p=4,c = 100000, hgrad = 1.6, sensor = 'Mach'):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
         :param flag: Flag for flag.
         :type flag: bool
         :param p: Value for p.
@@ -339,7 +340,7 @@ class Amg():
 class Thermal():
     """Thermal."""
     def __init__(self, ablation = False, ablation_mode = "0D", post_fragment_tetra_ablation = False):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
         :param ablation: Value for ablation.
         :type ablation: Any
         :param ablation_mode: Value for ablation mode.
@@ -359,7 +360,7 @@ class Thermal():
 
         self.prev_thermal_time = 0.0
 
-        self.volume_method = 'BLE'
+        #self.volume_method = 'BLE'
 
         self.mf_cutoff = 1e-10
 
@@ -367,8 +368,9 @@ class Thermal():
 
 class PATO():
     """PATO."""
-    def __init__(self, flag = False, time_step = 0.1, n_cores = 6, pato_mode = 'qconv', fstrip = 1, conduction_flag = False):
-        """Documentation for the function.
+    def __init__(self, flag = False, substeps = 100, n_cores = 6, pato_mode = 'qconv', fstrip = 1, conduction_flag = False):
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
+
         :param flag: Flag for flag.
         :type flag: bool
         :param time_step: Value for time step.
@@ -387,7 +389,7 @@ class PATO():
         self.flag = False
 
         #: [boolean] Flag to perform PATO simulation
-        self.time_step = time_step  
+        self.substeps = substeps
 
         #: [int] Number of cores to perform PATO simulation
         self.n_cores = n_cores    
@@ -424,7 +426,7 @@ class DSMC():
 
     def __init__(self, mode = 'automatic', cores = 4, acc = 1.0, ppc = 15,  run_adapt = 1, run_unsteady = 1, 
                     run_sample = 1, stats_freq = 1,  Nrepeat = 1, Nevery = 1, Nadapt = 100, Ntotal = 10):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
         :param mode: Value for mode.
         :type mode: str
         :param cores: Value for cores.
@@ -533,7 +535,7 @@ class Aerothermo():
     """
 
     def __init__(self, heat_model = 'vd', knc_pressure = 1E-4, knc_heatflux = 5E-3, knf = 100, mixture = "air5", SoI_rad = 10.0):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param heat_model: Value for heat model.
 :type heat_model: Any
 :param knc_pressure: Numeric value for knc pressure.
@@ -715,21 +717,24 @@ class Explosion():
 class Uncertainty():
     """Uncertainty."""
     def __init__(self, yaml_path='./Uncertainty/uq_example.yaml', master_seed = 0, n_procs=1):
-        """Documentation for the function.
-:param yaml_path: Value for yaml path.
-:type yaml_path: str
-:param master_seed: Value for master seed.
-:type master_seed: Any
-:param n_procs: Integer value for n procs.
-:type n_procs: int"""
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
+
+        :param yaml_path: Value for yaml path.
+        :type yaml_path: str
+        :param master_seed: Value for master seed.
+        :type master_seed: Any
+        :param n_procs: Integer value for n procs.
+        :type n_procs: int"""
+
         self.yaml = yaml_path
         self.prime_seed = master_seed
         self.n_procs = n_procs
     
     def build_quantities(self, path):
-        """Documentation for the function.
-:param path: Value for path.
-:type path: str"""
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
+
+        :param path: Value for path.
+        :type path: str"""
         if self.outputs=='demise_points': ['Latitude','Longitude','Altitude']
         else: self.outputs = [name.strip() for name in self.outputs.split(',')] 
         
@@ -819,7 +824,7 @@ class Options():
 
         
     def clean_up_folders(self):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param iters: Value for iters.
 :type iters: Any
 :param time_step: Value for time step.
@@ -892,7 +897,7 @@ class Options():
             Path(self.output_folder+'/DSMC_Grid').mkdir(parents=True, exist_ok=True)
 
     def save_mesh(self,titan):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object"""
         outfile = open(self.output_folder + '/Restart/'+'Mesh.p','wb')
@@ -954,7 +959,7 @@ class Options():
             collision.generate_collision_handler(titan, self)
 
     def read_mesh(self):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :return: Return value.
 :rtype: Any"""
         infile = open(self.output_folder + '/Restart/'+ 'Mesh.p','rb')
@@ -998,21 +1003,22 @@ class Options():
         return titan
 
 def get_config_value(configParser, variable, section, field, var_type, list_type = None):
-    """Documentation for the function.
-:param configParser: Value for configparser.
-:type configParser: Any
-:param variable: Value for variable.
-:type variable: Any
-:param section: Value for section.
-:type section: Any
-:param field: Value for field.
-:type field: Any
-:param var_type: Value for var type.
-:type var_type: Any
-:param list_type: Value for list type.
-:type list_type: Any
-:return: Return value.
-:rtype: Any"""
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
+
+    :param configParser: Value for configparser.
+    :type configParser: Any
+    :param variable: Value for variable.
+    :type variable: Any
+    :param section: Value for section.
+    :type section: Any
+    :param field: Value for field.
+    :type field: Any
+    :param var_type: Value for var type.
+    :type var_type: Any
+    :param list_type: Value for list type.
+    :type list_type: Any
+    :return: Return value.
+    :rtype: Any"""
     
     if configParser.has_option(section, field):
 
@@ -1060,11 +1066,12 @@ def get_config_value(configParser, variable, section, field, var_type, list_type
     return variable
 
 def check_angle(keywords):
-    """Documentation for the function.
-:param keywords: Value for keywords.
-:type keywords: Any
-:return: Return value.
-:rtype: Any"""
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
+
+    :param keywords: Value for keywords.
+    :type keywords: Any
+    :return: Return value.
+    :rtype: Any"""
 
     angle = float(keywords)
     angle *=np.pi/180.0
@@ -1072,20 +1079,22 @@ def check_angle(keywords):
     return angle
 
 def check_fidelity(fidelity):
-    """Documentation for the function.
-:param fidelity: Value for fidelity.
-:type fidelity: Any
-:return: Return value.
-:rtype: Any"""
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
+    
+    :param fidelity: Value for fidelity.
+    :type fidelity: Any
+    :return: Return value.
+    :rtype: Any"""
     return fidelity
 
 
 def check_connectivity(connectivity):
-    """Documentation for the function.
-:param connectivity: Value for connectivity.
-:type connectivity: Any
-:return: Return value.
-:rtype: Any"""
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
+
+    :param connectivity: Value for connectivity.
+    :type connectivity: Any
+    :return: Return value.
+    :rtype: Any"""
 
     connectivity = connectivity.replace('[','').replace(']','').replace(' ','').split(',')
     connectivity = [int(i) for i in connectivity]
@@ -1095,7 +1104,7 @@ def check_connectivity(connectivity):
     return connectivity
 
 def check_wavelengths(wavelengths):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param wavelengths: Value for wavelengths.
 :type wavelengths: Any
 :return: Return value.
@@ -1108,7 +1117,7 @@ def check_wavelengths(wavelengths):
     return wavelengths
 
 def check_initial_condition_array(initial_condition):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param initial_condition: Value for initial condition.
 :type initial_condition: Any
 :return: Return value.
@@ -1140,11 +1149,17 @@ def read_trajectory(configParser, frame, planet=None):
 
     trajectory = Trajectory()
     if frame.lower()=='geodetic':
-        trajectory.altitude = get_config_value(configParser, trajectory.altitude, 'Trajectory', 'Altitude', 'float')
-        trajectory.velocity = get_config_value(configParser, trajectory.velocity, 'Trajectory', 'Velocity', 'float')
-        trajectory.gamma =    get_config_value(configParser, trajectory.gamma, 'Trajectory', 'Flight_path_angle', 'custom', 'angle')
-        trajectory.chi =      get_config_value(configParser, trajectory.chi, 'Trajectory', 'Heading_angle', 'custom', 'angle')
+        #<cfg_option> If using geodetic frame, the initial altitude in metres
+        trajectory.altitude = get_config_value(configParser, 120000, 'Trajectory', 'Altitude', 'float')
+        #<cfg_option> If using geodetic frame, the initial velocity magnitude in metres/second
+        trajectory.velocity = get_config_value(configParser, 77000, 'Trajectory', 'Velocity', 'float')
+        #<cfg_option> If using geodetic frame, the initial angle between horizon and velocity vector (°)
+        trajectory.gamma =    get_config_value(configParser, -1.0, 'Trajectory', 'Flight_path_angle', 'custom', 'angle')
+        #<cfg_option> If using geodetic frame, the initial angle between the North vector and velocity vector (°)
+        trajectory.chi =      get_config_value(configParser, 90.0, 'Trajectory', 'Heading_angle', 'custom', 'angle')
+        #<cfg_option> If using geodetic frame, the initial latitude (°)
         trajectory.latitude = get_config_value(configParser, trajectory.latitude, 'Trajectory', 'Latitude', 'custom', 'angle')
+        #<cfg_option> If using geodetic frame, the initial longitude (°)
         trajectory.longitude =get_config_value(configParser, trajectory.longitude, 'Trajectory', 'Longitude', 'custom', 'angle')
 
     elif frame.lower()=='ecef' or frame.lower()=='eci':
@@ -1199,15 +1214,18 @@ def read_trajectory(configParser, frame, planet=None):
 
 def read_geometry(configParser, options):
     """Geometry pre-processing
-:param configParser: Value for configparser.
-:type configParser: Any
-:param options: Options or configuration object.
-:type options: Options
-:return: Return value.
-:rtype: Any"""
+
+    :param configParser: Config options.
+    :type configParser: Any
+    :param options: Options or configuration object.
+    :type options: Options
+    :return: Return value.
+    :rtype: Any"""
 
     #Reads the path to the geometrical files
-    path = os.path.expandvars(get_config_value(configParser, '', 'Assembly', 'Path', 'str'))
+    #<cfg_option> Path to assembly files
+    path = os.path.expandvars(get_config_value(configParser, '$TITAN_PATH/Examples/Geometry/Multibody', 'Assembly', 'Path', 'str'))
+    if not path[-1] == '/': path+='/'
     options.assembly_path = path
 
     #Initialization of the object of class Component_list to store the user-defined compoents
@@ -1336,7 +1354,8 @@ def read_geometry(configParser, options):
 
 
     # Creates a list of the different assemblies, where each assembly is a object with several linked components
-    titan = Assembly.Assembly_list(objects.object)
+    titan = Assembly.AssemblyList(objects.object)
+    #<cfg_option> Array specifying list 
     connectivity = get_config_value(configParser, np.array([]), 'Assembly', 'Connectivity', 'custom', 'connectivity')
 
     # Stores the information regarding the initial attitude of the assemblies
@@ -1349,7 +1368,7 @@ def read_geometry(configParser, options):
     return titan
 
 def read_initial_conditions(titan, options, configParser):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
     :param titan: TITAN simulation object.
     :type titan: object
     :param options: Options or configuration object.
@@ -1380,30 +1399,47 @@ def read_config_file(configParser, postprocess = "", emissions = ""):
     options = Options()
     
     #Read Options Conditions
-    options.output_folder = get_config_value(configParser, options.output_folder, 'Options', 'output_folder', 'str')
-    options.output_freq     = get_config_value(configParser, options.output_freq, 'Options', 'Output_freq', 'int')
+    #<cfg_option> Output directory that TITAN writes to
+    options.output_folder = get_config_value(configParser, 'TITAN_sol', 'Options', 'output_folder', 'str')
+    #<cfg_option> Frequency of iterations to store output for
+    options.output_freq     = get_config_value(configParser, 1, 'Options', 'Output_freq', 'int')
+    #<cfg_option> Flag to enable verbose debug printouts
     options.verbose = get_config_value(configParser,False, 'Options','Debug_printout','boolean')
     if postprocess: return options, None
 
-    options.iters         = get_config_value(configParser, options.iters, 'Options', 'Num_iters', 'int')
-    options.save_freq     = get_config_value(configParser, options.save_freq, 'Options', 'Save_freq', 'int')
+    #<cfg_option> Number of iterations to run
+    options.iters         = get_config_value(configParser, 1000, 'Options', 'Num_iters', 'int')
+    #<cfg_option> Frequency of iterations to save the state of the simulation for
+    options.save_freq     = get_config_value(configParser, 1, 'Options', 'Save_freq', 'int')
+    #<cfg_option> Flag to load the simulation state from file
     options.load_state    = get_config_value(configParser, False, 'Options', 'Load_state', 'boolean')
+    #<cfg_option> Flag to load the mesh from file
     options.load_mesh     = get_config_value(configParser, False, 'Options', 'Load_mesh', 'boolean')
-    options.fidelity      = get_config_value(configParser, options.fidelity, 'Options', 'Fidelity', 'custom', 'fidelity')
+    #<cfg_option> Aerothermo fidelity, can be high/low/switch
+    options.fidelity      = get_config_value(configParser, 'low', 'Options', 'Fidelity', 'custom', 'fidelity')
+    #<cfg_option> Flag to enable structural dynamics [DEPRECATED]
     options.structural_dynamics  = get_config_value(configParser, False, 'Options', 'Structural_dynamics', 'boolean')
 
     options.time_counter   = 0
     options.time_fidelity  = 0.0
+    #<cfg_option> Flag to enable collision modelling
     options.collision.flag = get_config_value(configParser, False, 'Options', 'Collision', 'boolean')
+    #<cfg_option> Name of material.xml file used for the simulation
     options.material_file  = get_config_value(configParser, 'database_material.xml', 'Options', 'Material_file', 'str')
+    #<cfg_option> Flag to enable dynamic plotting during the simulation, note this has a noticeable performance cost
     options.dynamic_plots  = get_config_value(configParser, False, 'Options', 'Plot', 'boolean')
-    options.time_fidelity = get_config_value(configParser, options.time_fidelity, 'Options', 'Time_fidelity','float')
+    #<cfg_option> If non-zero and using adaptive time-stepping, the frequency at which to report smooth solutions
+    options.time_fidelity = get_config_value(configParser, 0.0, 'Options', 'Time_fidelity','float')
+    #<cfg_option> Flag to write surface solutions to file, these are required for postprocessing
     options.write_surface_solutions = get_config_value(configParser, True, 'Options','Surface_solutions', 'boolean' )
+    #<cfg_option> Flag to write smooth surface solutions if using adaptive time-stepping
     options.write_dense_solutions = get_config_value(configParser, False, 'Options','Dense_solutions', 'boolean' )
+    #<cfg_option> Flag to write state in the ECI frame, minor performance cost
     options.write_inertial_output = get_config_value(configParser, False, 'Options','Output_inertial','boolean')
+    #<cfg_option> Set as WIND/ECEF/INT to apply that postprocessing frame in-loop according to time_fidelity
     options.postproc_in_loop = get_config_value(configParser, None, 'Options', 'Postprocess_in_loop','str')
+    #<cfg_option> Flag to write the mass and temperature of each object of a simulation, can cause formatting issues with output.csv
     options.write_object_properties = get_config_value(configParser, False, 'Options', 'Write_object_properties', 'boolean')
-    options.verbose = get_config_value(configParser,False, 'Options','Debug_printout','boolean')
     options.time_counter   = 0
 
 
@@ -1417,121 +1453,179 @@ def read_config_file(configParser, postprocess = "", emissions = ""):
 
     #Read Dynamics options
     options.dynamics.time = 0
-    options.dynamics.time_step  = get_config_value(configParser, options.dynamics.time_step, 'Time', 'Time_step', 'float')
-    options.dynamics.propagator = get_config_value(configParser, options.dynamics.propagator, 'Time', 'Time_integration', 'str')
+    #<cfg_option> Time-step if using non-adaptive dynamics
+    options.dynamics.time_step  = get_config_value(configParser, 0.1, 'Time', 'Time_step', 'float')
+    #<cfg_option> Dynamics propagator to use, set as help to see all options
+    options.dynamics.propagator = get_config_value(configParser, 'help', 'Time', 'Time_integration', 'str')
 
     if options.dynamics.propagator=='help':
         options.dynamics.propagator = get_config_value(configParser, options.dynamics.propagator, 'Time', 'Propagator', 'str')
         if options.dynamics.propagator=='help':
             print(options.dynamics.prop_warning)
             options.dynamics.propagator='euler'
-
+    
     options.dynamics.prop_func =  propagation.get_integrator_func(options,options.dynamics.propagator.lower())
+    #<cfg_option>  If using adaptive time-stepping, maximal time-step to take
     options.dynamics.dt_max = get_config_value(configParser, 10*options.dynamics.time_step, 'Time', 'Adaptive_dt_max', 'float')
-    options.dynamics.t_end = get_config_value(configParser, np.inf, 'Time', 'Adaptive_end_time', 'float')
+    #<cfg_option>  Alternate end condition if using adaptive dynamics, set arbitrarily hight to disable
+    options.dynamics.t_end = get_config_value(configParser, 1e16, 'Time', 'Adaptive_end_time', 'float')
+    #<cfg_option> Initial step to use for adaptive dynamics, if in doubt set very low
     options.dynamics.dt_initial = get_config_value(configParser, 0.1*options.dynamics.time_step, 'Time', 'Adaptive_dt_init', 'float')
-    options.dynamics.augmented_state = get_config_value(configParser, options.dynamics.augmented_state, 'Time', 'Augmented_state', 'boolean')
+    #<cfg_option> Flag to propagate individual component mass and temperature as state variables
+    options.dynamics.augmented_state = get_config_value(configParser, True, 'Time', 'Augmented_state', 'boolean')
 
     if not (options.dynamics.propagator=='RK23' or options.dynamics.propagator=='RK45' or options.dynamics.propagator=='DOP853'):
         options.time_fidelity = 0.0
-    if 'adapt' in options.dynamics.propagator.lower(): 
+    if 'adapt' in options.dynamics.propagator.lower():
         options.dynamics.acceleration_threshold = get_config_value(configParser, 0.05, 'Time', 'Spin_threshold', 'float')
         options.dynamics.tumbling_criterion = get_config_value(configParser, 0.0, 'Time', 'Tumble_threshold', 'float')
+
+    #<cfg_option> Flag to include a damping term based upon instantaneous angular velocity
     options.dynamics.per_facet_flow = get_config_value(configParser, False, 'Time', 'Rotation_damping', 'boolean')
 
     # Debug adaptive timestepping options
+    #<cfg_option> Cull fragments with Mach numbers below this value
     options.dynamics.ignore_mach = get_config_value(configParser, 0.0, 'Time','Debug_mach_cull','float')
+    #<cfg_option> Cull fragments with mass below this value
     options.dynamics.ignore_mass = get_config_value(configParser, 0.0, 'Time','Debug_mass_cull','float')
-    options.dynamics.ignore_obj  = get_config_value(configParser, '','Time','Debug_obj_cull', 'str').split(',')
-    options.dynamics.ignore_obj = [ignore.strip() for ignore in options.dynamics.ignore_obj]
+    #<cfg_option> Cull fragments with filenames in this comma-separated list
+    options.dynamics.ignore_obj  = get_config_value(configParser, 'list,of,components','Time','Debug_obj_cull', 'str')
+    options.dynamics.ignore_obj = [ignore.strip() for ignore in options.dynamics.ignore_obj.split(',')]
+    
     #Read Thermal options
+    #<cfg_option> Flag to enable ablation
     options.thermal.ablation       = get_config_value(configParser, False, 'Thermal', 'Ablation', 'boolean')
     if options.thermal.ablation:
-        options.thermal.ablation_mode  = get_config_value(configParser, "0D",  'Thermal', 'Ablation_mode', 'str').lower()
-        options.thermal.time_fidelity  = get_config_value(configParser, options.thermal.time_fidelity,'Thermal', 'Time_fidelity','float')
+        #<cfg_option> Ablation mode, either 0D/PATO/Byproducts/Tetra
+        options.thermal.ablation_mode  = get_config_value(configParser, '0D',  'Thermal', 'Ablation_mode', 'str')
+        options.thermal.ablation_mode = options.thermal.ablation_mode.lower()
+        #<cfg_option> Time frequency at which to resolve the thermal model, if not using augmented state, note can only resolve at the same cadence as dynamics or slower
+        options.thermal.time_fidelity  = get_config_value(configParser, 0.1,'Thermal', 'Time_fidelity','float')
         if (options.thermal.ablation_mode == "pato"):
             options.pato.flag = True
-            options.pato.Ta_bc  = get_config_value(configParser, options.pato.Ta_bc,  'PATO', 'PATO_mode', 'str').lower()
-            #PATO and TITAN time-step need to be the same for the consistency of the heat conduction and density change algorithm
-            options.pato.time_step = get_config_value(configParser, options.pato.time_step, 'PATO', 'Time_step', 'float')
+            #<cfg_option> PATO thermal boundary condition, can be fixed/qconv/ablation  
+            options.pato.Ta_bc  = get_config_value(configParser, 'qconv',  'PATO', 'PATO_mode', 'str')
+            options.pato.Ta_bc = options.pato.Ta_bc.lower()
+            #<cfg_option> Number of substeps to do for each PATO sim
+            options.pato.substeps = get_config_value(configParser, 100, 'PATO', 'Substeps', 'int')
+            #<cfg_option> Number of cores to run the PATO simulation on, must be at least 2
             options.pato.n_cores = get_config_value(configParser, 6, 'PATO', 'N_cores', 'int')
-            options.pato.fstrip = get_config_value(configParser, options.pato.fstrip, 'PATO', 'fStrip', 'float')
+            #<cfg_option> Fraction of the melted material that is stripped away
+            options.pato.fstrip = get_config_value(configParser, 1, 'PATO', 'fStrip', 'float')
             if options.pato.n_cores < 2: print('Error: PATO run on 2 cores minimum.'); exit()
-            options.pato.conduction_flag = get_config_value(configParser, options.pato.conduction_flag, 'PATO', 'Conduction_objects', 'boolean')
+            #<cfg_option> Flag to enable inter-object conduction, current very experimental
+            options.pato.conduction_flag = get_config_value(configParser, False, 'PATO', 'Conduction_objects', 'boolean')
+            #<cfg_option> Flag to compute particle emissions
             options.radiation.particle_emissions  = get_config_value(configParser, False,  'Radiation', 'Particle_emissions', 'boolean')
 
-            if options.pato.conduction_flag and (options.dynamics.time_step != options.pato.time_step):
+            if options.pato.conduction_flag and (options.dynamics.time_step != options.pato.substeps):
                 print("If modelling conduction between objects, time-step in TITAN and PATO must be the same."); exit()  
 
         elif options.thermal.ablation_mode == "byproducts":
-            options.thermal.volume_method = get_config_value(configParser, options.thermal.volume_method,'Thermal', 'Ablation_volume','str')
-            options.thermal.mf_cutoff = get_config_value(configParser, options.thermal.mf_cutoff, 'Thermal','Mass_fraction_cutoff', 'float')
-            options.thermal.excess_mult = get_config_value(configParser, options.thermal.excess_mult, 'Thermal','Excess_multiplier', 'float')
-        options.radiation.spectral               = get_config_value(configParser, options.radiation.spectral, 'Radiation', 'Spectral_emissions', 'boolean')
+           
+            #options.thermal.volume_method = get_config_value(configParser, options.thermal.volume_method,'Thermal', 'Ablation_volume','str')
+            #<cfg_option> If using byproducts, the mass fraction cutoff to consider neglible 
+            options.thermal.mf_cutoff = get_config_value(configParser, 1e-10, 'Thermal','Mass_fraction_cutoff', 'float')
+            #<cfg_option> If using byproducts, the excess air ratio for the mixture computation, 
+            options.thermal.excess_mult = get_config_value(configParser, 2.5, 'Thermal','Excess_multiplier', 'float')
+        #<cfg_option> Flag to compute spectral emissions
+        options.radiation.spectral               = get_config_value(configParser, False, 'Radiation', 'Spectral_emissions', 'boolean')
 
         if(options.radiation.spectral):
-            options.radiation.spectral_freq      = get_config_value(configParser, options.radiation.spectral_freq, 'Radiation', 'Frequency', 'int')
-            options.radiation.particle_emissions = get_config_value(configParser, options.radiation.particle_emissions, 'Radiation', 'Particle_emissions', 'boolean')
-            options.radiation.phi                = get_config_value(configParser, options.radiation.phi, 'Radiation', 'Phi', 'custom', 'angle')
-            options.radiation.theta              = get_config_value(configParser, options.radiation.theta, 'Radiation', 'Theta', 'custom', 'angle')
-            options.radiation.wavelengths        = get_config_value(configParser, options.radiation.wavelengths, 'Radiation', 'Wavelengths', 'custom', 'wavelengths')
-
+            #<cfg_option> Frequency to compute spectral emissions
+            options.radiation.spectral_freq      = get_config_value(configParser, 10000, 'Radiation', 'Frequency', 'int')
+            #<cfg_option> Flag to compute particle emissions
+            options.radiation.particle_emissions = get_config_value(configParser, False, 'Radiation', 'Particle_emissions', 'boolean')
+            #<cfg_option> Phi parameter
+            options.radiation.phi                = get_config_value(configParser, 0, 'Radiation', 'Phi', 'custom', 'angle')
+            #<cfg_option> Theta parameter
+            options.radiation.theta              = get_config_value(configParser, 0, 'Radiation', 'Theta', 'custom', 'angle')
+            #<cfg_option> Comma separated list of wavelengths
+            options.radiation.wavelengths        = get_config_value(configParser, '[0,]', 'Radiation', 'Wavelengths', 'custom', 'wavelengths')
+            options.radiation.wavelengths = [float(lam) for lam in options.radiation.wavelengths.strip('[]').split(',')]
     if emissions: return options, None
 
 
     #Read Low-fidelity aerothermo options
-    options.aerothermo.heat_model = get_config_value(configParser, options.aerothermo.heat_model, 'Aerothermo', 'Heat_model', 'str')
+    #<cfg_option> Heat flux computation model, Van-Driest, SCARAB, Fay-Riddell for fully, partially and non-catalytic and Sutton-Graves (vd/sc/fr/fr_noncat/fr_parcat/sg)
+    options.aerothermo.heat_model = get_config_value(configParser, 'vd', 'Aerothermo', 'Heat_model', 'str')
+    #<cfg_option> Calculate velocity gradient according to the following method, (fr/linnel/newton/stokes/olivier)
     options.aerothermo.vel_grad   = get_config_value(configParser, 'fr', 'Aerothermo', 'Vel_grad', 'str')
+    #<cfg_option> Calculate shock standoff according to the following method, (Freeman/Billig/Lobb/Serbin/Probstein)
     options.aerothermo.standoff   = get_config_value(configParser, 'freeman', 'Aerothermo', 'Standoff', 'str')
+    #<cfg_option> Can define per-material Catalicity_rate in the material file, otherwise a constant value, (constant/material)
     options.aerothermo.cat_method = get_config_value(configParser, 'constant', 'Aerothermo', 'Catalicity_method', 'str')
+    #<cfg_option> Recombinative efficiency wall if Catalicity_method is constant (0-1)
     options.aerothermo.cat_rate   = get_config_value(configParser, 1.0, 'Aerothermo', 'Catalicity_rate', 'float')
+    #<cfg_option> If >0 recursively subdivide mesh tris n times before calculating aero properties for increased accuracy
     options.aerothermo.subdivision_triangle = get_config_value(configParser, 0, 'Aerothermo', 'Level_division', 'int')
-    options.aerothermo.mixture = get_config_value(configParser, options.aerothermo.mixture, 'Aerothermo', 'Mixture', 'str')
-    options.aerothermo.SoI_rad = get_config_value(configParser, options.aerothermo.SoI_rad, 'Aerothermo', 'SoI_rad', 'float')
-    options.aerothermo.knc_heatflux = get_config_value(configParser, options.aerothermo.knc_heatflux, 'Aerothermo', 'Continuum_limit', 'float')
+    #<cfg_option> mutation++ mixture to use
+    options.aerothermo.mixture = get_config_value(configParser, 'air5', 'Aerothermo', 'Mixture', 'str')
+    #<cfg_option> Sphere-of-Influence radius to generate groups with, should be at least as large as the largest fragment
+    options.aerothermo.SoI_rad = get_config_value(configParser, 10.0, 'Aerothermo', 'SoI_rad', 'float')
+    #<cfg_option> Continuum heat flux threshold, might need to be tuned to ensure smooth transition for small objects
+    options.aerothermo.knc_heatflux = get_config_value(configParser, 5E-3, 'Aerothermo', 'Continuum_limit', 'float')
+    #<cfg_option> Multiplicative factor of freestream density 
     options.freestream.density_mult = get_config_value(configParser, 1.0, 'Aerothermo', 'Density_mult', 'float')
+    #<cfg_option> Multiplicative factor of coefficient of pressure
     options.aerothermo.CP_mult = get_config_value(configParser, 1.0, 'Aerothermo', 'CP_mult', 'float')
+    #<cfg_option> Multiplicative factor of shear coefficient
     options.aerothermo.CTau_mult = get_config_value(configParser, 1.0, 'Aerothermo', 'CTau_mult', 'float')
+    #<cfg_option> Multiplicative factor of heat flux
     options.aerothermo.CH_mult = get_config_value(configParser, 1.0, 'Aerothermo', 'CH_mult', 'float')
+    #<cfg_option> Flag to recalculate reference area every flow solve, gives better coefficient predictions
     options.aerothermo.recalculate_Aref = get_config_value(configParser, False, 'Aerothermo', 'Update_reference_area', 'boolean')
+    #<cfg_option> Flag to recalculate reference length every flow solve, use on high aspect ratio tumbling objects
     options.aerothermo.recalculate_Lref = get_config_value(configParser, False, 'Aerothermo', 'Update_reference_length', 'boolean')
+    
+    
     #Read meshing options
+    #<cfg_option> CFD farfield mesh size
     options.meshing.far_size  = get_config_value(configParser, 0.5, 'Mesh', 'Far_size', 'float')
+    #<cfg_option> CFD surface mesh size, if surface mesh is higher resolution it will be used instead
     options.meshing.surf_size = get_config_value(configParser, 100, 'Mesh', 'Surf_size', 'float')
-    options.meshing.recursion = get_config_value(configParser, sys.getrecursionlimit(), 'Mesh', 'Recursion_limit', 'int')
+    #<cfg_option> Mesh pickling recursion limit, set higher if you get "Mesh saving failed at recursion limit" a lot
+    options.meshing.recursion = get_config_value(configParser, 1000, 'Mesh', 'Recursion_limit', 'int')
     sys.setrecursionlimit(options.meshing.recursion)
 
     #Read Freestream options
-    options.freestream.model =  get_config_value(configParser, options.freestream.model, 'Freestream', 'Model', 'str')
-    options.freestream.method =  get_config_value(configParser, options.freestream.method, 'Freestream', 'Method', 'str')
+    #<cfg_option> Atmospheric model can be NRLMSISE00/GRAM/pymsis/pymsis_online
+    options.freestream.model =  get_config_value(configParser, 'pymsis', 'Freestream', 'Model', 'str')
+    #<cfg_option> Freestream mixture method, either Standard/Mutationpp
+    options.freestream.method =  get_config_value(configParser, 'Mutationpp', 'Freestream', 'Method', 'str')
 
     if options.freestream.model.lower() == "gram":
         options.gram = GRAM()
-        options.gram.gramPath = get_config_value(configParser, options.gram.gramPath, 'GRAM', 'GRAM_Path', 'str')
-        options.gram.spicePath = get_config_value(configParser, options.gram.spicePath, 'GRAM', 'SPICE_Path', 'str') 
-        options.gram.MinMaxFactor = get_config_value(configParser, options.gram.MinMaxFactor, 'GRAM', 'MinMaxFactor', 'str')
-        options.gram.ComputeMinMaxFactor = get_config_value(configParser, options.gram.ComputeMinMaxFactor, 'GRAM', 'ComputeMinMaxFactor', 'str')
-        options.gram.year = get_config_value(configParser, options.gram.year, 'GRAM', 'Yeah', 'int')
-        options.gram.month = get_config_value(configParser, options.gram.month, 'GRAM', 'Month', 'int')
-        options.gram.day = get_config_value(configParser, options.gram.day, 'GRAM', 'Day', 'str')
-        options.gram.hour = get_config_value(configParser, options.gram.hour, 'GRAM', 'Hour', 'int')
-        options.gram.minute = get_config_value(configParser, options.gram.minute, 'GRAM', 'Minute', 'int')
-        options.gram.seconds = get_config_value(configParser, options.gram.seconds, 'GRAM', 'Seconds', 'float')
+        #<cfg_option> Path to GRAM directory
+        options.gram.gramPath = get_config_value(configParser, '$TITAN_PATH/Executables/GRAM', 'GRAM', 'GRAM_Path', 'str')
+        #<cfg_option> Path to SPICE directory
+        options.gram.spicePath = get_config_value(configParser, '$TITAN_PATH/Executables/SPICE', 'GRAM', 'SPICE_Path', 'str') 
+        #<cfg_option> Scaling factor for atmospheric bounds
+        options.gram.MinMaxFactor = get_config_value(configParser, '0.0', 'GRAM', 'MinMaxFactor', 'str')
+        #<cfg_option> Whether to compute the factor dynamically, 0/1
+        options.gram.ComputeMinMaxFactor = get_config_value(configParser, '1', 'GRAM', 'ComputeMinMaxFactor', 'str')
 
     #Read Planet
-    options.planet = planet.ModelPlanet(get_config_value(configParser, "Earth", 'Model', 'Planet', 'str'))
+    #<cfg_option> Which planet to simulate, note planets other than Earth are experimental
+    options.planet = planet.ModelPlanet(get_config_value(configParser, 'Earth', 'Model', 'Planet', 'str'))
 
     #Read Vehicle
+    #<cfg_option> Flag to use a user-specified vehicle instead of a simulated assembly of components
     vehicleFlag = get_config_value(configParser, False, 'Model', 'Vehicle', 'boolean')
     if vehicleFlag:
         options.vehicle = vehicle.ModelVehicle()
+        #<cfg_option> Mass if using a vehicle
         options.vehicle.mass = get_config_value(configParser, 0, 'Vehicle', 'Mass', 'float')
+        #<cfg_option> Reference area if using a vehicle
         options.vehicle.Aref = get_config_value(configParser, 0, 'Vehicle', 'Area_reference', 'float')
+        #<cfg_option> Nose radius if using a vehicle
         options.vehicle.noseRadius = get_config_value(configParser, 0, 'Vehicle', 'Nose_radius', 'float')
 
     #Reads a optional Drag model for the vehicle
+    #<cfg_option> Flag to set a drag model for the vehicle
     dragFlag = get_config_value(configParser, False, 'Model', 'Drag_model', 'boolean')
     if dragFlag:
+        #<cfg_option> Path to drag .csv file if using a drag model, should provide Mach vs CD as a LUT, see example
         dragFile = get_config_value(configParser,"", 'Vehicle', 'Drag_file', 'str')
         if not dragFile:
             raise Exception("A drag file needs to be specified")
@@ -1541,74 +1635,126 @@ def read_config_file(configParser, postprocess = "", emissions = ""):
     if options.fidelity:
 
         #Read DSMC conditions
-        options.dsmc.mode         = get_config_value(configParser, options.dsmc.mode, 'SPARTA', 'Mode', 'str')
-        options.dsmc.cores        = get_config_value(configParser, options.dsmc.cores, 'SPARTA', 'Num_cores', 'int')
-        options.dsmc.ppc          = get_config_value(configParser, options.dsmc.ppc, 'SPARTA', 'PPC', 'int')
-        options.dsmc.acc          = get_config_value(configParser, options.dsmc.acc, 'SPARTA', 'ACC', 'float')
-        options.dsmc.run_adapt    = get_config_value(configParser, options.dsmc.run_adapt, 'SPARTA', 'Adapt_iters', 'int')
-        options.dsmc.run_unsteady = get_config_value(configParser, options.dsmc.run_unsteady, 'SPARTA', 'Unsteady_iters', 'int')
-        options.dsmc.run_sample   = get_config_value(configParser, options.dsmc.run_sample, 'SPARTA', 'Sample_iters', 'int')
-        options.dsmc.stats_freq   = get_config_value(configParser, options.dsmc.stats_freq, 'SPARTA', 'Stats_freq', 'int')
-        options.dsmc.Nevery       = get_config_value(configParser, options.dsmc.Nevery, 'SPARTA', 'Nevery', 'int')
-        options.dsmc.Nrepeat      = get_config_value(configParser, options.dsmc.Nrepeat, 'SPARTA', 'Nrepeat', 'int')
-        options.dsmc.Nadapt       = get_config_value(configParser, options.dsmc.Nadapt, 'SPARTA', 'Nadapt', 'int')
-        options.dsmc.Ntotal       = get_config_value(configParser, options.dsmc.Ntotal, 'SPARTA', 'Ntotal', 'int')
-        options.dsmc.write_restart = get_config_value(configParser, options.dsmc.write_restart, 'SPARTA', 'Write_Restart', 'boolean')
-        options.dsmc.grid_results  = get_config_value(configParser, options.dsmc.grid_results, 'SPARTA', 'Grid_Results', 'boolean')
-        options.dsmc.paraview_conda_path    = get_config_value(configParser, options.dsmc.paraview_conda_path, 'SPARTA', 'Conda_Env_Path', 'str')
+        #<cfg_option> Operational mode of SPARTA in TITAN (either manual or automatic) (lets the user perform the SPARTA simulation offline if manual) and provide the solution file back to TITAN to proceed with the re-entry simulation
+        options.dsmc.mode         = get_config_value(configParser, 'automatic', 'SPARTA', 'Mode', 'str')
+        #<cfg_option> Number of cores used per simulation
+        options.dsmc.cores        = get_config_value(configParser, 4, 'SPARTA', 'Num_cores', 'int')
+        #<cfg_option> Number of particles per cell
+        options.dsmc.ppc          = get_config_value(configParser, 15, 'SPARTA', 'PPC', 'int')
+        #<cfg_option> Accommodation coefficient
+        options.dsmc.acc          = get_config_value(configParser, 1.0, 'SPARTA', 'ACC', 'float')
+        #<cfg_option> Number of iterations to carry out grid adaptation
+        options.dsmc.run_adapt    = get_config_value(configParser, 1, 'SPARTA', 'Adapt_iters', 'int')
+        #<cfg_option> Number of iterations to run to reach steady state (post-adaptation)
+        options.dsmc.run_unsteady = get_config_value(configParser, 1, 'SPARTA', 'Unsteady_iters', 'int')
+        #<cfg_option> Number of iterations to run for sampling (post-unsteady)
+        options.dsmc.run_sample   = get_config_value(configParser, 1, 'SPARTA', 'Sample_iters', 'int')
+        #<cfg_option> Frequency (in timesteps) of logging statistics output in logfile
+        options.dsmc.stats_freq   = get_config_value(configParser, 1, 'SPARTA', 'Stats_freq', 'int')
+        #<cfg_option> Frequency of measurements, cadence to log values
+        options.dsmc.Nevery       = get_config_value(configParser, 1, 'SPARTA', 'Nevery', 'int')
+        #<cfg_option> Frequency of measurements, number of repetitions to do
+        options.dsmc.Nrepeat      = get_config_value(configParser, 1, 'SPARTA', 'Nrepeat', 'int')
+        #<cfg_option> Frequency of measurements, number of iterations to adapt on
+        options.dsmc.Nadapt       = get_config_value(configParser, 100, 'SPARTA', 'Nadapt', 'int')
+        #<cfg_option> Frequency of measurements, total to log
+        options.dsmc.Ntotal       = get_config_value(configParser, 10, 'SPARTA', 'Ntotal', 'int')
+        #<cfg_option> Choose whether to write restart file during simulation (2 writes performed by default)
+        options.dsmc.write_restart = get_config_value(configParser, False, 'SPARTA', 'Write_Restart', 'boolean')
+        #<cfg_option> Choose whether to write grid results to file during simulation
+        options.dsmc.grid_results  = get_config_value(configParser, False, 'SPARTA', 'Grid_Results', 'boolean')
+        #<cfg_option> Path of the paraview conda environment 
+        options.dsmc.paraview_conda_path    = get_config_value(configParser, ' ', 'SPARTA', 'Conda_Env_Path', 'str')
         assert options.dsmc.Ntotal % options.dsmc.Nevery ==0 and options.dsmc.Ntotal>options.dsmc.Nevery,\
             'SPARTA Setup error! Ntotal ({}) must be a multiple of Nevery ({})'.format(options.dsmc.Ntotal, options.dsmc.Nevery)
         assert options.dsmc.Nadapt>90, 'SPARTA Setup error! Nadapt({}) must be greater than 90'.format(options.dsmc.Nadapt)
         #Read SU2 conditions
-        options.cfd.solver =      get_config_value(configParser, options.cfd.solver, 'SU2', 'Solver', 'str')
-        options.cfd.conv_method = get_config_value(configParser, options.cfd.conv_method, 'SU2', 'Conv_method', 'str')
-        options.cfd.adapt_iter =  get_config_value(configParser, options.cfd.adapt_iter, 'SU2', 'Adapt_iter', 'int')
-        options.cfd.cores =       get_config_value(configParser, options.cfd.cores, 'SU2', 'Num_cores', 'int')
-        options.cfd.iters =       get_config_value(configParser, options.cfd.iters, 'SU2', 'Num_iters', 'int')
-        options.cfd.muscl =       get_config_value(configParser, options.cfd.muscl, 'SU2', 'Muscl', 'str')
-        options.cfd.cfl =         get_config_value(configParser, options.cfd.cfl, 'SU2', 'Cfl', 'float')
-        options.cfd.cfd_restart =     get_config_value(configParser, options.cfd.cfd_restart, 'SU2', 'Restart', 'boolean')
-        options.cfd.restart_grid=     get_config_value(configParser, options.cfd.restart_grid, 'SU2', 'Restart_grid', 'int')
-        options.cfd.restart_iter=     get_config_value(configParser, options.cfd.restart_iter, 'SU2', 'TITAN_iter', 'int')        
+        
+        #<cfg_option> SU2 CFD Solver to use
+        options.cfd.solver =      get_config_value(configParser, 'NAVIER_STOKES', 'SU2', 'Solver', 'str')
+        #<cfg_option> SU2 Convective method to use
+        options.cfd.conv_method = get_config_value(configParser, 'AUSM', 'SU2', 'Conv_method', 'str')
+        #<cfg_option> Number of flow solve/adaptation loops to do
+        options.cfd.adapt_iter =  get_config_value(configParser, 2, 'SU2', 'Adapt_iter', 'int')
+        #<cfg_option> Number of processes to use for SU2 simulation
+        options.cfd.cores =       get_config_value(configParser, 1, 'SU2', 'Num_cores', 'int')
+        #<cfg_option> Maximum number of CFD iterations
+        options.cfd.iters =       get_config_value(configParser, 1, 'SU2', 'Num_iters', 'int')
+        #<cfg_option> Flag to use Monotonic Upwind Scheme for Conservation Laws (MUSCL) Either YES or NO
+        options.cfd.muscl =       get_config_value(configParser, 'NO', 'SU2', 'Muscl', 'str')
+        #<cfg_option> Courant-Friedrichs-Levy Number (CFL)
+        options.cfd.cfl =         get_config_value(configParser, 0.5, 'SU2', 'Cfl', 'float')
+        #<cfg_option> Flag to load an SU2 simulation from a restart file
+        options.cfd.cfd_restart =     get_config_value(configParser, False, 'SU2', 'Restart', 'boolean')
+        #<cfg_option> Iteration of adaptated grid to be used at restart of a CFD simulation
+        options.cfd.restart_grid=     get_config_value(configParser, 0, 'SU2', 'Restart_grid', 'int')
+        #<cfg_option> TITAN iteration to be used for the restart of a CFD simulation
+        options.cfd.restart_iter=     get_config_value(configParser, 0, 'SU2', 'TITAN_iter', 'int')        
 
         #Read Bloom conditions
-        options.bloom.flag =        get_config_value(configParser,options.bloom.flag,'Bloom', 'Flag', 'boolean')
-        options.bloom.layers =      get_config_value(configParser,options.bloom.layers,'Bloom', 'Layers', 'int')
-        options.bloom.spacing =     get_config_value(configParser,options.bloom.spacing,'Bloom', 'Spacing', 'float')
+        #<cfg_option> Flag to enable boundary layer inflation, requires the BLOOM executable
+        options.bloom.flag =        get_config_value(configParser, False, 'Bloom', 'Flag', 'boolean')
+        #<cfg_option> Number of inflation layers
+        options.bloom.layers =      get_config_value(configParser, 20, 'Bloom', 'Layers', 'int')
+        #<cfg_option> Initial layer spacing (m)
+        options.bloom.spacing =     get_config_value(configParser, 0.0006, 'Bloom', 'Spacing', 'float')
+        #<cfg_option> Exponential growth rate of layer thickness
         options.bloom.growth_rate = get_config_value(configParser,options.bloom.growth_rate,'Bloom', 'Growth_Rate', 'float')
 
         #Read AMG conditions
-        options.amg.flag = get_config_value(configParser,options.amg.flag,'AMG', 'Flag', 'boolean')
-        options.amg.p = get_config_value(configParser,options.amg.p,'AMG', 'P', 'int')
-        options.amg.c = get_config_value(configParser,options.amg.c,'AMG', 'C', 'int')
-        options.amg.sensor = get_config_value(configParser,options.amg.sensor,'AMG', 'Sensor', 'str')
+        #<cfg_option> Flag value indicating the use of Bloom to adapt the mesh
+        options.amg.flag = get_config_value(configParser, False, 'AMG', 'Flag', 'boolean')
+        #<cfg_option> Value of the p-norm (options - 1, 2, 4).
+        options.amg.p = get_config_value(configParser, 4, 'AMG', 'P', 'int')
+        #<cfg_option> Value of the complex number for mesh adaptation, a higher complex number increases the size of the vertex
+        options.amg.c = get_config_value(configParser, 100000, 'AMG', 'C', 'int')
+        #<cfg_option> Name of the sensor field to be used in the adaptation
+        options.amg.sensor = get_config_value(configParser,'Mach','AMG', 'Sensor', 'str')
 
     if options.collision.flag:
+        #<cfg_option_disabled> Number of iterations after simulation to run the collision model for, set as zero to run whenever necessary
         options.collision.post_fragmentation_iters = get_config_value(configParser, options.collision.post_fragmentation_iters, 'Collision', 'Post_fragmentation_iters', 'int')
+        #<cfg_option> Time step for post-fragmentation, deprecated in favor of ToI stepping
         options.collision.post_fragmentation_timestep = get_config_value(configParser, options.collision.post_fragmentation_timestep, 'Collision', 'Post_fragmentation_timestep', 'float')
-        options.collision.max_depth = get_config_value(configParser, options.collision.max_depth, 'Collision', 'Max_depth', 'float')
-        options.collision.mesh_factor = get_config_value(configParser, options.collision.mesh_factor, 'Collision', 'Mesh_factor', 'float')
-        options.collision.elastic_factor = get_config_value(configParser, options.collision.elastic_factor, 'Collision', 'Elastic_factor', 'float')
-        options.collision.use_legacy = get_config_value(configParser, options.collision.use_legacy, 'Collision', 'Legacy', 'boolean')
-        options.collision.stabilisation = get_config_value(configParser, options.collision.stabilisation, 'Collision', 'Stabilisation_mode', 'str')
-        options.collision.relax_period = get_config_value(configParser, options.collision.relax_period, 'Collision', 'Period_of_relaxation', 'float')
-        options.collision.slop = get_config_value(configParser, options.collision.slop, 'Collision', 'Stabilisation_slop', 'float')
+        #<cfg_option> Maximal allowable intersection distance between rigid bodies
+        options.collision.max_depth = get_config_value(configParser, 1e-6, 'Collision', 'Max_depth', 'float')
+        #<cfg_option> Inflate collision mesh by this value in metres, to ensure more robust collisions for thin objects
+        options.collision.mesh_factor = get_config_value(configParser, 1e-3, 'Collision', 'Mesh_factor', 'float')
+        #<cfg_option> Coefficient of restitution
+        options.collision.elastic_factor = get_config_value(configParser, 1, 'Collision', 'Elastic_factor', 'float')
+        #<cfg_option> Switch to the legacy collision model, with no stabilisation or multi-contact collisions
+        options.collision.use_legacy = get_config_value(configParser, False, 'Collision', 'Legacy', 'boolean')
+        #<cfg_option> Type of collision stabilisation to use, split impulse or Baumgarte, either split/baumgarte/none 
+        options.collision.stabilisation = get_config_value(configParser, 'split', 'Collision', 'Stabilisation_mode', 'str')
+        #<cfg_option> Non-dimensional relaxation period for Split Impulse or Baumgarte, higher values are more aggressive in ensuring non-intersection but can impact simulation stability
+        options.collision.relax_period = get_config_value(configParser, 0.2, 'Collision', 'Period_of_relaxation', 'float')
+        #<cfg_option> "Slop" distance used in stabilisation before applying corrections
+        options.collision.slop = get_config_value(configParser, 1e-6, 'Collision', 'Stabilisation_slop', 'float')
 
 
     if configParser.has_section('Explosion'):
-        options.explosion.vel_method        = get_config_value(configParser, options.explosion.vel_method, 'Explosion', 'Velocity_method', 'str')
-        options.explosion.voronoi_budget    = get_config_value(configParser, options.explosion.voronoi_budget, 'Explosion', 'Voronoi_compute_budget', 'float')
-        options.explosion.nucleus_CoG_bias  = get_config_value(configParser, options.explosion.nucleus_CoG_bias, 'Explosion', 'Nucleus_CoG_bias', 'float')
-        options.explosion.nucleus_choice    = get_config_value(configParser, options.explosion.nucleus_choice, 'Explosion', 'Nucleus_choice_method', 'str')
-        options.explosion.max_mesh_attempts = get_config_value(configParser, options.explosion.max_mesh_attempts, 'Explosion', 'Max_mesh_attempts', 'int')
-        options.explosion.mesh_err_pct      = get_config_value(configParser, options.explosion.mesh_err_pct, 'Explosion', 'Mesh_error_threshold', 'float')
+        #<cfg_option> Method of assigning velocity to post-explosion fragments, NASA/NASA_conservation/AMR/AMR_conservation
+        options.explosion.vel_method        = get_config_value(configParser, 'NASA_conservation', 'Explosion', 'Velocity_method', 'str')
+        #<cfg_option> Computational budget for optimising voronoi seed locations, leave as 0.0 to use pre-computed weights
+        options.explosion.voronoi_budget    = get_config_value(configParser, 0.0, 'Explosion', 'Voronoi_compute_budget', 'float')
+        #<cfg_option> Bias the explosion nucleus toward component CoM, 1.0 -> nucleus at CoM, 0.0 - > nucleus at selection location
+        options.explosion.nucleus_CoG_bias  = get_config_value(configParser, 0.1, 'Explosion', 'Nucleus_CoG_bias', 'float')
+        #<cfg_option> Method of selecting nucleus explosion based upon maximal field property, can be random/heat_flux/temperature/pressure
+        options.explosion.nucleus_choice    = get_config_value(configParser, 'random', 'Explosion', 'Nucleus_choice_method', 'str')
+        #<cfg_option> Maximal number of attempts to mesh fragments before throwing an exception
+        options.explosion.max_mesh_attempts = get_config_value(configParser, 30, 'Explosion', 'Max_mesh_attempts', 'int')
+        #<cfg_option> Error percentage threshold in volume conservation between original geometry and total fragment volume
+        options.explosion.mesh_err_pct      = get_config_value(configParser, 10.0, 'Explosion', 'Mesh_error_threshold', 'float')
     
     if configParser.has_section('Uncertainty'):
-        options.uncertainty.n_procs = get_config_value(configParser, options.uncertainty.n_procs, 'Uncertainty', 'Num_cores', 'int')
-        options.uncertainty.prime_seed = get_config_value(configParser, options.uncertainty.prime_seed, 'Uncertainty', 'Seed', 'int')
+        #<cfg_option> Number of processes to use for UQ propagation
+        options.uncertainty.n_procs = get_config_value(configParser, 1, 'Uncertainty', 'Num_cores', 'int')
+        #<cfg_option> Campaign seed used as base RNG source for UQ campaign, repeat runs with the same seed will give identical results
+        options.uncertainty.prime_seed = get_config_value(configParser, 0, 'Uncertainty', 'Seed', 'int')
+        #<cfg_option> Path to uncertainty .yaml file specifying distributions and uncertain parameters
         options.uncertainty.yaml = get_config_value(configParser, options.uncertainty.yaml, 'Uncertainty', 'Yaml_path', 'str')
 
-
+    
     output.options_information(options)
 
     if options.load_mesh != True and options.load_state != True:
@@ -1621,10 +1767,14 @@ def read_config_file(configParser, postprocess = "", emissions = ""):
 
     else:
         #Read the initial trajectory details
-        options.dynamics.trajectory_frame = get_config_value(configParser, options.dynamics.trajectory_frame, 'Trajectory', 'Frame', 'str')
-        options.dynamics.trajectory_epoch = get_config_value(configParser, options.dynamics.trajectory_epoch, 'Trajectory', 'Epoch', 'str')
-        options.dynamics.trajectory_state = get_config_value(configParser, '0,0,0,0,0,0', 'Trajectory', 'State', 'str').split(',')
-        options.dynamics.trajectory_state = np.array([float(value) for value in options.dynamics.trajectory_state])
+        #<cfg_option> Frame in which initial conditions are specified, either Geodetic/ECEF/ECI
+        options.dynamics.trajectory_frame = get_config_value(configParser, 'Geodetic', 'Trajectory', 'Frame', 'str')
+        #<cfg_option> Datum time of simulation start, leave unspecified to use system time at simulation start
+        options.dynamics.trajectory_epoch = get_config_value(configParser, '2025-11-19 12:00:00.00', 'Trajectory', 'Epoch', 'str')
+        #<cfg_option> Comma separated vector defining position-velocity state in metres in the trajectory frame (i.e. ECI/ECEF)
+        options.dynamics.trajectory_state = get_config_value(configParser, '6498000,0,0,0,77000,0', 'Trajectory', 'State', 'str')
+
+        options.dynamics.trajectory_state = np.array([float(value) for value in options.dynamics.trajectory_state.strip('[]').split(',')])
         trajectory = read_trajectory(configParser, options.dynamics.trajectory_frame, options.planet)
 
         if options.load_mesh:
@@ -1671,9 +1821,21 @@ def read_config_file(configParser, postprocess = "", emissions = ""):
     ###     fenics = TITAN.FENICS()
     ### else:
     ###     fenics = None
+
+
     if not options.dynamics.trajectory_epoch=='1970-01-01 00:00:00.00':
         titan.epoch = dt.datetime.strptime(options.dynamics.trajectory_epoch, '%Y-%m-%d %H:%M:%S.%f')
     else: titan.epoch = dt.datetime.now()
+    titan.epoch += dt.timedelta(seconds=titan.time)
+    if options.freestream.model.lower() == 'gram':
+        options.gram.year = titan.epoch.year
+        options.gram.month = titan.epoch.month
+        options.gram.day = titan.epoch.day
+        options.gram.hour = titan.epoch.hour
+        options.gram.minute = titan.epoch.minute
+        options.gram.seconds = titan.epoch.second
+
+
     if options.freestream.model.lower() == "pymsis": 
         from ..Freestream.atmosphere import create_msis_atmosphere
         create_msis_atmosphere(titan, options)

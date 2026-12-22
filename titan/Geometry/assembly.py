@@ -17,9 +17,10 @@
 # You should have received a copy of the GNU Lesser General Public License
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 #
+
 """The assembly module is used to create collections of components that fly together, they are connected
-using connectivity lists specified in the configuration template, the format is as [[A,B,C],[D,E,0]] where
-A is connect to B through C and D is connected to E through \"a virtual joint\" represented by 0 which has 
+using connectivity lists specified in the configuration template. The format is as [[1,2,3],[4,5,0]] where
+1 is connected to 2 through 3 as well as 4 is connected to 5 through \"a virtual joint\" represented by 0 which has 
 no mass or or volume.
 
 The assembly class stores simulation data on trajectory, freestream, and aerothermodynamics as well as a list
@@ -30,6 +31,7 @@ of assemblies, global simulation parameters such as time, iteration and epoch ar
 This AssemblyList is often aliased as "titan" in other parts of the code as it is the highest level representation 
 of a TITAN simulation
 """
+
 from ..Geometry import mesh as Mesh
 from ..Geometry import gmsh_api as GMSH
 from ..Geometry.tetra import inertia_tetra, vol_tetra
@@ -81,7 +83,7 @@ def create_assembly_flag(list_bodies : list, Flags : np.ndarray):
 
     return assembly_flag
 
-class Assembly_list():
+class AssemblyList():
     """ Class Assembly list
     
         A class to store a list of assemblies and respective information, as well as the number of iterations and simulation time

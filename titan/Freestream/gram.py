@@ -24,7 +24,7 @@ import subprocess
 import numpy as np
 
 def generate_script(assembly, options):
-	"""Documentation for the function.
+	"""Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object
 :param options: Options or configuration object.
@@ -126,7 +126,7 @@ def generate_script(assembly, options):
 		f.write(" $END")                
 
 def read_gram_species(altitude, options):
-	"""Documentation for the function.
+	"""Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param altitude: Value for altitude.
 :type altitude: Any
 :param options: Options or configuration object.
@@ -156,7 +156,7 @@ def read_gram_species(altitude, options):
 	return species_data, species_index
 
 def read_gram(assembly, options):
-	"""Documentation for the function.
+	"""Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object
 :param options: Options or configuration object.
@@ -167,7 +167,7 @@ def read_gram(assembly, options):
 	return data
 
 def run_single_gram(assembly, options):
-	"""Documentation for the function.
+	"""Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object
 :param options: Options or configuration object.

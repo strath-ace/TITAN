@@ -291,7 +291,7 @@ def generate_surface_solution(titan, options, iter_value, folder = 'Surface_solu
 #  example of this  
 
 def create_surface_solution(assembly, options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -385,7 +385,7 @@ def create_surface_solution(assembly, options):
     return trimesh
 
 def update_surface_solution(assembly,options,solution,overwrite=None):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -461,7 +461,7 @@ def update_surface_solution(assembly,options,solution,overwrite=None):
     return solution
 
 def write_surface_solution(options,solution,assembly_id,iter_value,folder='Surface_solution'):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 
     :param options: Options or configuration object.
     :type options: Options
@@ -481,7 +481,7 @@ def write_surface_solution(options,solution,assembly_id,iter_value,folder='Surfa
         meshio.write(vol_mesh_filepath, solution, file_format="xdmf")
 
 def generate_surface_solution_emissions(titan, options, iter_value, folder = 'Surface_solution'):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -541,7 +541,7 @@ def generate_surface_solution_emissions(titan, options, iter_value, folder = 'Su
 
 
 def generate_surface_solution_object(obj, quantity, options, iter_value, folder = 'Surface_solution'):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param obj: Value for obj.
 :type obj: Any
 :param quantity: Value for quantity.
@@ -576,7 +576,7 @@ def generate_surface_solution_object(obj, quantity, options, iter_value, folder 
 
 #Generate volume for FENICS
 def generate_volume(titan, options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -600,7 +600,7 @@ def generate_volume(titan, options):
 
 # Show DIsplacement and Von Mises for 3D mesh (Not surface mesh)
 def generate_volume_solution(titan, options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.
@@ -668,7 +668,7 @@ def TITAN_information():
         """)
 
 def options_information(options):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param options: Options or configuration object.
 :type options: Options"""
     print(f"""
@@ -693,7 +693,7 @@ def options_information(options):
            """)
         
 def iteration(titan, options, show_flow_solves = False):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param titan: TITAN simulation object.
 :type titan: object
 :param options: Options or configuration object.

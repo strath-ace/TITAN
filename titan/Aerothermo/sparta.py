@@ -75,7 +75,7 @@ class Problem_Definition():
     """
 
     def __init__(self, options, dsmc, freestream):
-        """Documentation for the function.
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param options: Options or configuration object.
 :type options: Options
 :param dsmc: Value for dsmc.
@@ -132,17 +132,18 @@ class Geometry_Definition():
     """
 
     def __init__(self, options, dsmc, assembly_list, output_folder, surface_filename):
-        """Documentation for the function.
-:param options: Options or configuration object.
-:type options: Options
-:param dsmc: Value for dsmc.
-:type dsmc: Any
-:param assembly_list: List of assembly.
-:type assembly_list: list
-:param output_folder: Value for output folder.
-:type output_folder: Any
-:param surface_filename: Value for surface filename.
-:type surface_filename: str"""
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
+
+        :param options: Options or configuration object.
+        :type options: Options
+        :param dsmc: Value for dsmc.
+        :type dsmc: Any
+        :param assembly_list: List of assembly.
+        :type assembly_list: list
+        :param output_folder: Value for output folder.
+        :type output_folder: Any
+        :param surface_filename: Value for surface filename.
+        :type surface_filename: str"""
 
         for i, assembly in enumerate(assembly_list):
 
@@ -169,15 +170,16 @@ class Settings():
     """
 
     def __init__(self, options, dsmc, assembly_list, surface_filename):
-        """Documentation for the function.
-:param options: Options or configuration object.
-:type options: Options
-:param dsmc: Value for dsmc.
-:type dsmc: Any
-:param assembly_list: List of assembly.
-:type assembly_list: list
-:param surface_filename: Value for surface filename.
-:type surface_filename: str"""
+        """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
+
+        :param options: Options or configuration object.
+        :type options: Options
+        :param dsmc: Value for dsmc.
+        :type dsmc: Any
+        :param assembly_list: List of assembly.
+        :type assembly_list: list
+        :param surface_filename: Value for surface filename.
+        :type surface_filename: str"""
 
         # SPARTA uses integer IDs to define surface collision models.
         # `obj_count` tracks a cumulative ID for each object in the simulation.
@@ -235,18 +237,19 @@ class Unsteady_Simulation():
 
     # Define unsteady simulation, including grid adaptation and initial simulation period to reach steady simulation:
 
-    def __init__(self, options, dsmc, output_folder, surface_filename, grid_filename):
-        """Documentation for the function.
-:param options: Options or configuration object.
-:type options: Options
-:param dsmc: Value for dsmc.
-:type dsmc: Any
-:param output_folder: Value for output folder.
-:type output_folder: Any
-:param surface_filename: Value for surface filename.
-:type surface_filename: str
-:param grid_filename: Value for grid filename.
-:type grid_filename: str"""
+    def __init__(self, options, dsmc, output_folder : str, surface_filename : str, grid_filename : str):
+        """Define an unsteady SPARTA simulation setup.
+
+        :param options: Options or configuration object.
+        :type options: Options
+        :param dsmc: DSMC configuration object.
+        :type dsmc: DSMC
+        :param output_folder: Output folder filepath.
+        :type output_folder: str
+        :param surface_filename: Surface solution filename.
+        :type surface_filename: str
+        :param grid_filename: Grid output filename.
+        :type grid_filename: str"""
 
         #: [str] Write the initial, unadapted grid to file
         self.write_grid = 'write_grid\t\t ' + str(output_folder) + '/DSMC_Grid/' + f'initial_{grid_filename}'
@@ -296,18 +299,19 @@ class Sampling_Simulation():
 
     # Define sampling simulation, including computes, averaging (fixes) for results:
 
-    def __init__(self, options, dsmc, assembly_list, output_folder, surface_filename):
-        """Documentation for the function.
-:param options: Options or configuration object.
-:type options: Options
-:param dsmc: Value for dsmc.
-:type dsmc: Any
-:param assembly_list: List of assembly.
-:type assembly_list: list
-:param output_folder: Value for output folder.
-:type output_folder: Any
-:param surface_filename: Value for surface filename.
-:type surface_filename: str"""
+    def __init__(self, options, dsmc, assembly_list : list, output_folder : str, surface_filename : str):
+        """Creates the setup for a sampling simulation.
+
+        :param options: Options or configuration object.
+        :type options: Options
+        :param dsmc: DSMC Configuration object
+        :type dsmc: DSMC
+        :param assembly_list: List of assemblies.
+        :type assembly_list: list
+        :param output_folder: Output folder filepath.
+        :type output_folder: str
+        :param surface_filename: Surface filename.
+        :type surface_filename: str"""
         
         self.compute_surf = []
         self.fix_surf = []
@@ -386,24 +390,26 @@ class Sampling_Simulation():
 class SPARTA_Config():
     """SPARTA_Config."""
 
-    def __init__(self, options, dsmc, free, assembly_list, output_folder, sparta_config, surface_filename, grid_filename):
-        """Documentation for the function.
-:param options: Options or configuration object.
-:type options: Options
-:param dsmc: Value for dsmc.
-:type dsmc: Any
-:param free: Value for free.
-:type free: Any
-:param assembly_list: List of assembly.
-:type assembly_list: list
-:param output_folder: Value for output folder.
-:type output_folder: Any
-:param sparta_config: Value for sparta config.
-:type sparta_config: Any
-:param surface_filename: Value for surface filename.
-:type surface_filename: str
-:param grid_filename: Value for grid filename.
-:type grid_filename: str"""
+    def __init__(self, options, dsmc, free, assembly_list : list, output_folder : str, 
+                 sparta_config : str, surface_filename : str, grid_filename : str):
+        """Initalises the SPARTA configuration class.
+        
+        :param options: Options or configuration object.
+        :type options: Options
+        :param dsmc: DSMC Configuration object.
+        :type dsmc: DSMC
+        :param free: Freestream conditions object.
+        :type free: Assembly.Freestream
+        :param assembly_list: List of assemblies of interest.
+        :type assembly_list: list
+        :param output_folder: Output folder filepath.
+        :type output_folder: str
+        :param sparta_config: Sparta config filename.
+        :type sparta_config: str
+        :param surface_filename: Surface output filename.
+        :type surface_filename: str
+        :param grid_filename: Grid mesh filename.
+        :type grid_filename: str"""
         
         #: [str] Name of the configuration file
         self.name = sparta_config

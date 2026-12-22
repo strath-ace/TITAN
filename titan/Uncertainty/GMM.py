@@ -22,7 +22,9 @@ import numpy as np
 from copy import copy
 from scipy.stats import multivariate_normal
 from statsmodels.stats.correlation_tools import cov_nearest
-from filterpy.kalman import MerweScaledSigmaPoints, unscented_transform
+try:
+    from filterpy.kalman import MerweScaledSigmaPoints, unscented_transform
+except: 'Could not import filterpy!'
 from datetime import datetime as dt
 
 class recursive_gaussian_mixture():

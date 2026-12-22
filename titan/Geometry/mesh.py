@@ -239,7 +239,7 @@ def compute_geometrical_COG(facet_COG, facet_area):
     return COG
 
 def compute_facet_normal(COG, facet_COG, v0,v1,v2, area):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param COG: Value for cog.
 :type COG: Any
 :param facet_COG: Value for facet cog.
@@ -264,7 +264,7 @@ def compute_facet_normal(COG, facet_COG, v0,v1,v2, area):
     return facet_normal
 
 def map_facets_connectivity(v0,v1,v2):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param v0: Value for v0.
 :type v0: Any
 :param v1: Value for v1.
@@ -286,7 +286,7 @@ def map_facets_connectivity(v0,v1,v2):
     return nodes, facets
 
 def map_edges_connectivity(facets):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param facets: Value for facets.
 :type facets: Any
 :return: Return value.
@@ -324,7 +324,7 @@ def map_edges_connectivity(facets):
     return edges, facet_edges
 
 def compute_nodes_normals(num_nodes, facets ,facet_COG, v0,v1,v2):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param num_nodes: Integer value for num nodes.
 :type num_nodes: int
 :param facets: Value for facets.
@@ -362,7 +362,7 @@ def compute_nodes_normals(num_nodes, facets ,facet_COG, v0,v1,v2):
     return nodes_normal
 
 def compute_min_max(nodes):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param nodes: Value for nodes.
 :type nodes: Any
 :return: Return value.
@@ -379,7 +379,7 @@ def compute_min_max(nodes):
     return _min, _max
 
 def compute_curvature(_nodes, _facets,_nodes_normal, _facet_normals, _facets_area, _v0, _v1, _v2):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param _nodes: Value for  nodes.
 :type _nodes: Any
 :param _facets: Value for  facets.
@@ -489,7 +489,7 @@ def compute_curvature(_nodes, _facets,_nodes_normal, _facet_normals, _facets_are
     return radiiOnVerts, radiiOnFaces, Avertex, Acorner
 
 def sphVolSmoothing(InnerPointsInd, propOnVerts, avType, Nsmooth, MaxRefRadius, flatEdge, flatWeightFlag):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param InnerPointsInd: Value for innerpointsind.
 :type InnerPointsInd: Any
 :param propOnVerts: Value for proponverts.
@@ -538,7 +538,7 @@ def sphVolSmoothing(InnerPointsInd, propOnVerts, avType, Nsmooth, MaxRefRadius, 
     pass
 
 def searchableRadius(center, nodes, SearchRadius, Nsmooth):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param center: Value for center.
 :type center: Any
 :param nodes: Value for nodes.
@@ -574,7 +574,7 @@ def searchableRadius(center, nodes, SearchRadius, Nsmooth):
     return SearchPosInd
 
 def calculate_vertex_normals(nodes, facets, facet_normals, facets_area, v0,v1,v2):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param nodes: Value for nodes.
 :type nodes: Any
 :param facets: Value for facets.
@@ -668,7 +668,7 @@ def calculate_vertex_normals(nodes, facets, facet_normals, facets_area, v0,v1,v2
     return VertexNormals,Avertex,Acorner,up,vp, avEdge
 
 def calculate_curvature(VertexNormals,Avertex,Acorner,up,vp,nodes,facets,facet_normals,v0,v1,v2):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param VertexNormals: Value for vertexnormals.
 :type VertexNormals: Any
 :param Avertex: Value for avertex.
@@ -754,7 +754,7 @@ def calculate_curvature(VertexNormals,Avertex,Acorner,up,vp,nodes,facets,facet_n
 
 
 def RotateCoordinateSystem_nd(up,vp,nf, axis = 2):    
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param up: Value for up.
 :type up: Any
 :param vp: Value for vp.
@@ -826,7 +826,7 @@ def RotateCoordinateSystem_nd(up,vp,nf, axis = 2):
     return r_new_u,r_new_v
 
 def RotateCoordinateSystem_1d(up,vp,nf):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param up: Value for up.
 :type up: Any
 :param vp: Value for vp.
@@ -853,7 +853,7 @@ def RotateCoordinateSystem_1d(up,vp,nf):
     return r_new_u,r_new_v
 
 def ProjectCurvatureTensor(uf,vf,nf,old_ku,old_kuv,old_kv,up,vp):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param uf: Value for uf.
 :type uf: Any
 :param vf: Value for vf.
@@ -900,7 +900,7 @@ def ProjectCurvatureTensor(uf,vf,nf,old_ku,old_kuv,old_kv,up,vp):
     return new_ku, new_kuv, new_kv
 
 def getPrincipalCurvatures(nodes,VertexSFM,up,vp):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param nodes: Value for nodes.
 :type nodes: Any
 :param VertexSFM: Value for vertexsfm.
@@ -974,7 +974,7 @@ def exponential_moving_average(signal, points, smoothing=2):
     return ema
 
 def remove_repeated_facets(assembly_mesh):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly_mesh: Value for assembly mesh.
 :type assembly_mesh: Any
 :return: Return value.
@@ -1009,7 +1009,7 @@ def remove_repeated_facets(assembly_mesh):
     return idx
 
 def create_index_mapping(body_atr, obj_atr):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param body_atr: Value for body atr.
 :type body_atr: Any
 :param obj_atr: Value for obj atr.
@@ -1028,7 +1028,7 @@ def create_index_mapping(body_atr, obj_atr):
 
 
 def create_index(body_atr, obj_atr, round_value = None):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param body_atr: Value for body atr.
 :type body_atr: Any
 :param obj_atr: Value for obj atr.
@@ -1082,7 +1082,7 @@ def compute_new_volume_v2(original_mesh, new_mesh, new_objects):
     new_mesh.original_vol_coords = deepcopy(original_mesh.original_vol_coords)
 
 def compute_new_volume(assembly, old_nodes):
-    """Documentation for the function.
+    """Documentation is still a WIP, please send Tommy a grumpy email if you see this.
 :param assembly: Assembly object to process.
 :type assembly: object
 :param old_nodes: Value for old nodes.
